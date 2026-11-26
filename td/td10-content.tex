@@ -1,0 +1,565 @@
+% Transcription littérale du TD 10.
+% Les abréviations et l'ordre des raisonnements de la copie sont conservés.
+
+\exercise{3}{}
+
+\begin{statementbox}
+Lundi 23 novembre
+
+3| Soit $f : \R \to \R$ continue ; montrer l'équivalence
+\begin{align*}
+  \text{(i)} \quad & \forall K \text{ compact } \subset \R, \; f^{-1}(K) \text{ est compact} \\
+  \text{ssi (ii)} \quad & \lim_{|x| \to +\infty} |f(x)| = +\infty
+\end{align*}
+\end{statementbox}
+
+\begin{solution}
+\textbf{Supposons (i) :} Soit $A \geq 0$, prenons $K = [-A, A]$ qui est compact
+et donc $f^{-1}([-A, A])$ est compact donc fermé borné.
+Ainsi, il existe $B > 0$ tel que $f^{-1}(K) \subset [-B, B]$
+Soit $x \in f^{-1}(K)$ i.e. $f(x) \in K$ alors $x \in [-B, B]$
+Par contraposée, si $|x| > B$ alors $f(x) \notin K$ donc $|f(x)| > A$
+Ainsi $\lim_{|x| \to +\infty} |f(x)| = +\infty$
+D'où $\text{(i)} \implies \text{(ii)}$
+
+\textbf{Supposons (ii) :} Soit $K$ compact dans $\R$, $K$ est fermé et comme $f$ est continue, $f^{-1}(K)$ est fermé.
+Comme $K$ est borné, il existe $A > 0$ tel que $K \subset [-A, A]$
+D'après (ii), il existe $B > 0$ tel que
+$\forall x \in \R$, si $|x| > B$ alors $|f(x)| \geq A + 1$
+Soit $x \in f^{-1}(K)$ alors $f(x) \in K$, $|f(x)| \leq A$ d'où $|x| \leq B$
+Il vient $f^{-1}(K) \subset [-B, B]$ ainsi $f^{-1}(K)$ est fermé borné en dim finie donc compact.
+
+\begin{remarkbox}
+\underline{Rem} : Si $f$ n'est pas continue, on a toujours $\text{(i)} \implies \text{(ii)}$ ; soit $K$ compact, alors $f^{-1}(K)$ est borné mais pas nécessairement fermé !
+
+\underline{ex} : $\lfloor \cdot \rfloor : \R \to \R$ vérifie $\lim_{|x| \to +\infty} |\lfloor x \rfloor| = +\infty$
+Soit $K = \{0\}$ : $\lfloor \cdot \rfloor^{-1}(\underbrace{\{0\}}_{\text{compact}}) = [0, 1[$ n'est pas compact (car non fermé) dans $\R$.
+\end{remarkbox}
+\end{solution}
+
+\exercise{4}{}
+
+\begin{statementbox}
+4| Soit $(E, \|\cdot\|)$ un $\mathbb{K}$-e.v.n., $K$ compact $\neq \emptyset$ de $E$, et
+$f : K \to K / \forall (x, y) \in K^2$, si $x \neq y$ alors $\|f(x) - f(y)\| < \|x - y\|$
+\begin{enumerate}[label=\alph*)]
+  \item Montrer que $f$ admet un point fixe unique \\
+  $\big[$i.e. $\exists a \in K, f(a) = a$, on pourra former $\varphi : K \to \R, x \mapsto \|f(x) - x\|\big]$
+  \item Soit $u_0 \in K$ et $\forall n \in \N \; u_{n+1} = f(u_n)$, mq $\lim_{n \to +\infty} u_n = a$
+  \item Que dire de $f : \R \to \R / \forall x \in \R \quad f(x) = \sqrt{x^2 + 1}$ ?
+\end{enumerate}
+\end{statementbox}
+
+\begin{solution}
+\partanswer{a)}
+$f$ est $1$-lipschitzienne donc est continue
+Donc par somme et composition, $\varphi : K \to \R, x \mapsto \|f(x) - x\|$ est continue.
+Donc $\varphi$ est bornée et atteint ses bornes, et $\exists a \in K / \varphi(a) = \min_{x \in K} \varphi(x)$
+Si $f(a) \neq a$, alors $\underbrace{\|f(f(a)) - f(a)\|}_{\varphi(f(a))} < \underbrace{\|f(a) - a\|}_{\varphi(a)}$
+Ce qui ne se peut car $f(a) \in K$, et par définition de $a$
+D'où $\varphi(a) = 0$ et $\boxed{f(a) = a}$
+Si $\exists b \neq a / f(b) = b$, alors $\|f(a) - f(b)\| = \|a - b\| < \|a - b\|$ ce qui ne se peut.
+$a$ est l'\underline{unique} point fixe de $f$.
+
+\partanswer{b)}
+Soit pour $n \in \N$, $\alpha_n = \|u_n - a\|$
+Nous avons $\alpha_{n+1} = \|f(u_n) - f(a)\| \leq \|u_n - a\| = \alpha_n$
+Donc $(\alpha_n)_n$ est décroissante positive, donc $\exists \alpha \geq 0 / \lim_{n \to +\infty} \alpha_n = \alpha$
+Par ailleurs, par compacité de $K$ :
+$\exists \lambda \in K, \exists \sigma : \N \to \N$ strictement croissante / $u_{\sigma(n)} \xrightarrow[n \to +\infty]{} \lambda$
+Donc $\alpha_{\sigma(n)} = \|u_{\sigma(n)} - a\| \xrightarrow[n \to +\infty]{} \|\lambda - a\| = \alpha$
+
+Si $\lambda \neq a$, on a $\alpha_{\sigma(n)+1} = \|f(u_{\sigma(n)}) - a\| \leq \|u_{\sigma(n)} - a\|$
+$f$ étant continue, $\lim_{n \to +\infty} f(u_{\sigma(n)}) = f(\lambda)$ donc lorsque $n \to +\infty$ :
+\[ \lim_{n \to +\infty} \alpha_{\sigma(n)+1} = \|f(\lambda) - a\| = \|f(\lambda) - f(a)\| < \underset{\text{car on a supposé } \lambda \neq a}{\|\lambda - a\|} \]
+Or $\lim_{n \to +\infty} \alpha_{\sigma(n)+1} = \alpha$, on obtient $\alpha < \alpha$ ce qui ne se peut. Nécessairement $\lambda = a$
+Donc $\alpha = 0$ et $\lim_{n \to +\infty} u_n = a$
+
+\partanswer{c)}
+Soit $x \neq y \in \R^2$
+Comme $f$ est de classe $\mathcal{C}^1$, $\forall t \in \R$
+$|f'(t)| = \left|\frac{2t}{2\sqrt{t^2 + 1}}\right| = \left|\frac{t}{\sqrt{t^2 + 1}}\right| < 1$
+D'après l'égalité des accroissements finis :
+$\exists t \in ]x, y[ / |f(x) - f(y)| = |f'(t)(x - y)| < |x - y|$
+C'est pourquoi, $f$ vérifie l'hypothèse.
+Soit $a \in \R$ un point fixe éventuel : $a = \sqrt{a^2 + 1}$
+donc $a^2 = a^2 + 1$ ce qui ne se peut
+$f$ n'a pas de point fixe, et pour tout compact $K \subset \R$, $f(K) \not\subset K$.
+
+\noindent
+\begin{minipage}{0.48\textwidth}
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+  \draw[->] (-0.6,0) -- (3.5,0);
+  \draw[->] (0,-0.4) -- (0,3.5);
+  \draw[domain=-0.4:3.2, smooth, variable=\x] plot ({\x}, {\x}) node[right] {\footnotesize $y = x$};
+  \draw[domain=-0.5:3.1, smooth, variable=\x, thick] plot ({\x}, {sqrt(\x*\x + 1)}) node[above] {\footnotesize $y = \sqrt{x^2 + 1}$};
+  % Cobweb
+  \pgfmathsetmacro{\uzero}{0.5}
+  \pgfmathsetmacro{\uone}{sqrt(\uzero*\uzero + 1)}
+  \pgfmathsetmacro{\utwo}{sqrt(\uone*\uone + 1)}
+  \pgfmathsetmacro{\uthree}{sqrt(\utwo*\utwo + 1)}
+  \draw[dashed] (\uzero, 0) -- (\uzero, \uone) -- (\uone, \uone) -- (\uone, \utwo) -- (\utwo, \utwo) -- (\utwo, \uthree);
+  \draw[dashed] (\uone, \uone) -- (\uone, 0);
+  \draw[dashed] (\utwo, \utwo) -- (\utwo, 0);
+  \node[below] at (\uzero, 0) {\tiny $u_0$};
+  \node[below] at (\uone, 0) {\tiny $u_1$};
+  \node[below] at (\utwo, 0) {\tiny $u_2 \dots$};
+\end{tikzpicture}
+\end{center}
+\end{minipage}
+\hfill
+\begin{minipage}{0.48\textwidth}
+\begin{align*}
+  & f(x) \underset{x \to +\infty}{\sim} x \quad \big] \quad f(x) > x \\
+  & f(x) - x = \sqrt{x^2 + 1} - x \\
+  & \phantom{f(x) - x} = x \left(\sqrt{1 + \frac{1}{x^2}} - 1\right) \\
+  & \phantom{f(x) - x} = x \left(\frac{1}{2x^2} + o\left(\frac{1}{x^2}\right)\right) \\
+  & \phantom{f(x) - x} = \frac{1}{2x} + o\left(\frac{1}{x}\right) \xrightarrow[x \to +\infty]{} 0
+\end{align*}
+\end{minipage}
+\end{solution}
+
+\exercise{14}{}
+
+\begin{statementbox}
+14| Soit $K$ un compact $\neq \emptyset$ de $\R^n$ euclidien [muni de $\|\cdot\|_2$]
+Mq il existe une unique boule fermée de rayon minimal contenant $K$
+\end{statementbox}
+
+\begin{solution}
+$K$ est borné donc $\exists M \in \R_+ / K \subset \overline{B(0, M)}$
+Soit $x \in E$. On a $K \subset \overline{B(x, \|x\| + M)}$ $\big[\text{car } \forall a \in K, \|x - a\| \leq \|x\| + \|a\| \leq \|x\| + M\big]$
+On définit alors $r_x := \inf \{r \geq 0 / K \subset \overline{B(x, r)}\}$
+Soit $\varepsilon > 0$. $\exists r \geq 0 / K \subset \overline{B(x, r)}$ et $r_x \leq r < r_x + \varepsilon$
+Alors $\forall a \in K : \|x - a\| \leq r < r_x + \varepsilon$
+pour $a$ fixé, ceci valant $\forall \varepsilon > 0$ :
+\[ \|x - a\| \leq r_x \]
+Donc $K \subset \overline{B(x, r_x)}$
+Soit $g : E \to \R, x \mapsto r_x$
+\textbf{Lemme 1 :} $\forall (x, y) \in E^2, r_x \leq r_y + \|x - y\|$ \\
+\textbf{Dém :} Soit $a \in K \subset \overline{B(y, r_y)}$
+Alors $\|x - a\| \leq \|a - y\| + \|x - y\| \leq r_y + \|x - y\|$ donc $K \subset \overline{B(x, r_y + \|x - y\|)}$
+Par définition de $r_x$ : $r_x \leq r_y + \|x - y\|$
+En échangeant $x$ et $y$, on obtient : $|r_x - r_y| \leq \|x - y\|$
+Donc $g$ est $1$-lipschitzienne donc continue.
+\textbf{Lemme 2 :} Soit $a$ fixé $\in K$ : $\forall x \in E \quad r_x \geq \|x - a\| \geq \|x\| - \|a\|$
+(oui $\to$ cf. supra)
+Donc $\lim_{\|x\| \to +\infty} r_x = +\infty$.
+Comme $E$ est de dimension finie, $\exists x_0 \in E / r_{x_0} = \min_{x \in E} \{r_x\}$
+L'existence du rayon minimal est assurée pour une norme quelconque.
+$\big[\exists R > 0 / \text{si } \|x\| > R \quad r_x > r_0 \text{ et } x \mapsto r_x \text{ atteint son minimum sur le compact } \overline{B(0, R)} : \text{ c'est le minimum sur } E\big]$
+
+Avec $\|\cdot\|_2$ : notons $\rho = \min_{x \in E} r_x$
+Supposons qu'il existe $x_1 \neq x_2 \in E^2 / K \subset \overline{B_{\|\cdot\|_2}(x_1, \rho)}$ et $K \subset \overline{B_{\|\cdot\|_2}(x_2, \rho)}$
+donc $K \subset \overline{B(x_1, \rho)} \cap \overline{B(x_2, \rho)}$
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1]
+  \def\rhoR{1.4}
+  \def\dx{0.75}
+  \pgfmathsetmacro{\ry}{sqrt(\rhoR*\rhoR - \dx*\dx)}
+  \draw (-\dx, 0) circle (\rhoR);
+  \draw (\dx, 0) circle (\rhoR);
+  \draw[thick] (0, 0) circle (\ry);
+  \draw (-\dx, 0) -- (\dx, 0);
+  \draw (0, 0) -- (0, \ry);
+  \draw (-\dx, 0) -- (0, \ry);
+  \filldraw (-\dx, 0) circle (1.2pt) node[left] {\footnotesize $x_1$};
+  \filldraw (\dx, 0) circle (1.2pt) node[right] {\footnotesize $x_2$};
+  \filldraw (0, 0) circle (1.2pt) node[below] {\tiny $\frac{x_1+x_2}{2}$};
+  \filldraw (0.2, 0.45) circle (1.2pt) node[right] {\tiny $a$};
+  \draw (-\dx, 0) -- (0.2, 0.45) -- (\dx, 0);
+  \draw (0, 0) -- (0.2, 0.45);
+  \node[above left] at (-0.38, 0.6) {\tiny $\rho$};
+  \node[above right] at (0, \ry) {\footnotesize $\sqrt{\rho^2 - \left\|\frac{x_1 - x_2}{2}\right\|_2^2}$};
+\end{tikzpicture}
+\end{center}
+
+Soit $a \in K$
+\[ \left\|a - \frac{x_1 + x_2}{2}\right\|_2^2 = \left\|\frac{a - x_1}{2} + \frac{a - x_2}{2}\right\|_2^2 \]
+Or $\left\|\frac{a - x_1}{2} + \frac{a - x_2}{2}\right\|_2^2 + \left\|\frac{x_1 - x_2}{2}\right\|_2^2 = 2 \left(\underbrace{\left\|\frac{a - x_1}{2}\right\|_2^2}_{\leq \frac{\rho^2}{4}} + \underbrace{\left\|\frac{a - x_2}{2}\right\|_2^2}_{\leq \frac{\rho^2}{4}}\right) \leq \rho^2$
+$[\text{Identité du parallélogramme}]$
+et $\left\|a - \frac{x_1 + x_2}{2}\right\|_2^2 \leq \rho^2 - \left\|\frac{x_1 - x_2}{2}\right\|_2^2$
+Donc $K \subset B\left(\frac{x_1 + x_2}{2}, \underbrace{\sqrt{\rho^2 - \left\|\frac{x_1 - x_2}{2}\right\|_2^2}}_{< \rho \text{ si } x_1 \neq x_2}\right)$
+Cela ne se peut car $\rho$ est minimal.
+D'où l'unicité pour $\|\cdot\|_2$.
+
+Pour $\|\cdot\|_\infty$ on n'a pas toujours unicité :
+
+\noindent
+\begin{minipage}{0.42\textwidth}
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \draw (-1.2, -0.8) rectangle (0, 0.8);
+  \draw (0, -0.8) rectangle (1.2, 0.8);
+  \draw[thick, <->] (0, -0.8) -- (0, 0.8);
+  \node[above] at (0, 0.8) {\footnotesize $K$};
+  \node[below] at (0, -0.95) {\footnotesize $\|(0, 1) - (0, -1)\|_\infty = 2$};
+\end{tikzpicture}
+\end{center}
+\end{minipage}
+\hfill
+\begin{minipage}{0.54\textwidth}
+Soit $K = \{(0, y), y \in [-1, 1]\}$ \\
+$\delta(K) = 2 \leq 2\rho = \delta(\overline{B(x, \rho)})$ \\
+donc $\boxed{\rho \geq 1}$ \\
+et $K \subset \overline{B_{\|\cdot\|_\infty}((-1, 0), 1)}$ \\
+$\phantom{\text{et }} K \subset \overline{B_{\|\cdot\|_\infty}((1, 0), 1)}$
+\end{minipage}
+\end{solution}
+
+\exercise{19}{}
+
+\begin{statementbox}
+19| Soit $E = \R[X]$
+\begin{enumerate}[label=\alph*)]
+  \item Montrer qu'on définit une norme sur $E$ par :
+  \[ \forall P \in E, \; \|P\| = \sup_{x \geq 0} |P(x) e^{-x}| \]
+  \item Soit $\tau_1 : E \to E, P \mapsto P(X + 1)$ \\
+  Montrer que $\tau_1$ est continue dans $(E, \|\cdot\|)$ et calculer $|||\tau_1|||$.
+\end{enumerate}
+\end{statementbox}
+
+\begin{solution}
+\partanswer{a)}
+Soit $P \in E$, $f : \R_+ \to \R, x \mapsto P(x) e^{-x}$ est continue et $\lim_{x \to +\infty} f(x) = 0$
+Donc $\exists A > 0, \forall x \in \R_+$, si $x \geq A$ : $|P(x) e^{-x}| \leq 1$
+Et $f$ est continue donc bornée sur $[0, A]$
+$f$ est bornée sur $\R_+$ : $\|P\|$ est bien définie.
+Si $\|P\| = 0$ alors $\forall x \geq 0 \quad P(x) \underbrace{e^{-x}}_{> 0} = 0$ et $P(x) = 0$.
+L'homogénéité et l'inégalité triangulaire se démontrent classiquement.
+
+\partanswer{b)}
+$\tau_1 \in \mathcal{L}(E)$, soit $P \in E$ :
+\[ \|\tau_1(P)\| = \sup_{x \geq 0} |P(x + 1) \underbrace{e^{-x}}_{e \times e^{-(x+1)}}| = e \sup_{x \geq 1} \underbrace{|P(x) e^{-x}|}_{\leq \|P\|} \leq e \|P\| \]
+Donc $\tau_1$ est continue et $|||\tau_1||| \leq e$
+Soit $n \in \N$ et $g_n : \R_+ \to \R, x \mapsto x^n e^{-x}$ est $\mathcal{C}^\infty$.
+$\forall x \geq 0, g'_n(x) = x^{n-1} e^{-x} (n - x)$
+\[
+\begin{array}{c|ccccc}
+x & 0 & & n & & +\infty \\ \hline
+g'_n(x) & & + & 0 & - & \\ \hline
+g_n(x) & \underset{(n \geq 1)}{0} & \nearrow & & \searrow & 0
+\end{array}
+\]
+Pour $n \geq 1$ : $\sup_{x \geq 0} \underbrace{g_n(x)}_{\geq 0} = g_n(n) = \sup_{x \geq 1} g_n(x)$
+Ainsi : $\|\tau_1(X^n)\| = e \|X^n\|$, d'où $|||\tau_1||| = e$
+\end{solution}
+
+\exercise{21}{}
+
+\begin{statementbox}
+21| Soit $E = \mathcal{C}^0([0, 1], \R)$ muni de $\|\cdot\|_\infty$
+Soit $\left.\begin{array}{l} T : E \to \R^{[0, 1]} \\ f \mapsto T(f) : [0, 1] \to \R, \; x \mapsto \int_0^x f(t) \, dt \end{array}\right]$
+\begin{enumerate}[label=\alph*)]
+  \item Mq $T$ induit un endomorphisme de $E$
+  \item Mq $T$ est continue et calculer $|||T|||$
+  \item Mq $\mathrm{id}_E - T$ est un homéomorphisme $E \to E$
+\end{enumerate}
+\end{statementbox}
+
+\begin{solution}
+\partanswer{a)}
+Soit $f \in E$, $f$ étant $\mathcal{C}^0$, $T(f)$ est $\mathcal{C}^1$ donc $\in E$
+$T$ est clairement linéaire, c'est un endomorphisme de $E$
+
+\partanswer{b)}
+Soit $f \in E$, soit $x \in [0, 1]$
+$|T(f)(x)| = \left|\int_0^x f(t) \, dt\right| \leq \int_0^x |f(t)| \, dt \leq x \|f\|_\infty \leq \|f\|_\infty$
+Donc $\|T(f)\|_\infty \leq \|f\|_\infty$
+Ainsi $T$ est linéaire continue, et $|||T||| \leq 1$
+Pour $f = 1$ : $\|f\|_\infty = 1$ et $\forall x \in [0, 1] : T(1)(x) = x$, d'où $\|T(1)\|_\infty = 1$
+Finalement $|||T||| = 1$
+
+\partanswer{c)}
+Soit $(f, g) \in E^2$
+Si $(\mathrm{id} - T)(f) = g$ alors $\forall x \in [0, 1] \quad \underbrace{f(x)}_{T(f)'(x)} - T(f)(x) = g(x)$
+Donc $T(f)$ est solution du pb de Cauchy $\begin{cases} y' - y = g \\ y(0) = 0 \end{cases}$
+Il vient $\forall x \in [0, 1] : \underbrace{(T(f)'(x) - T(f)(x)) e^{-x}}_{\text{dérivée de } x \mapsto T(f)(x) e^{-x} = h(x)} = g(x) e^{-x}$
+D'où $\int_0^x h'(t) \, dt = h(x) - \underbrace{h(0)}_{0 \text{ car } T(f)(0) = 0} = \int_0^x g(t) e^{-t} \, dt$
+et $T(f)(x) = e^x \int_0^x g(t) e^{-t} \, dt$
+Et $f = g + T(f)$, soit $\forall x \in [0, 1] :$
+\[ f(x) = g(x) + e^x \int_0^x g(t) e^{-t} \, dt \quad \text{(i)} \]
+Réciproquement, si $f$ et $g$ vérifient (i), posons :
+$f_1(x) = e^x \int_0^x g(t) e^{-t} \, dt$ $\mathcal{C}^1$
+$f_1$ est solution de $\begin{cases} y' - y = g \\ y(0) = 0 \end{cases}$, en reportant :
+$f(x) = f'_1(x) - f_1(x) + f_1(x) = f'_1(x)$
+et $f_1(0) = 0$
+Donc $f_1(x) = T(f)(x)$
+D'où $f = g + T(f)$ et $(\mathrm{id} - T)(f) = g$
+
+Ainsi $\mathrm{id} - T$ est bijective
+et $(\mathrm{id} - T)^{-1} : E \to E, g \mapsto [0, 1] \to \R, x \mapsto g(x) + e^x \int_0^x g(t) e^{-t} \, dt$
+$\mathrm{id}_E - T$ est un isomorphisme de $E$, donc $\mathrm{id}_E - T$ est linéaire
+de plus $\forall g \in E, \forall x \in [0, 1] :$
+\[ |(\mathrm{id} - T)^{-1}(g)(x)| = \left|g(x) + e^x \int_0^x g(t) e^{-t} \, dt\right| \leq |g(x)| + |e^x| \int_0^x |g(t)| e^{-t} \, dt \leq \underbrace{\|g\|_\infty + e^x \|g\|_\infty \underbrace{\int_0^x e^{-t} \, dt}_{[1 - e^{-x}]}}_{e^x \|g\|_\infty} \leq e \|g\|_\infty \]
+Donc $(\mathrm{id} - T)^{-1}$ est continue et $\mathrm{id} - T$ est bien un homéomorphisme de $E$.
+\end{solution}
+
+\exercise{5}{}
+
+\begin{statementbox}
+5| Soit $(E, \|\cdot\|)$ un $\mathbb{K}$-evn, $K$ un compact ($\neq \emptyset$) de $E$
+$f : K \to K / \forall (x, y) \in K^2 \quad \|f(x) - f(y)\| \geq \|x - y\|$ (i)
+\begin{enumerate}[label=\alph*)]
+  \item Soit $(x, y) \in K^2$ et $\varepsilon > 0$, mq $\exists p \in \N^*, \|x - f^{(p)}(x)\| < \varepsilon$ et $\|y - f^{(p)}(y)\| < \varepsilon$ \\
+  $\big(\text{où } f^{(0)} = \mathrm{id} \text{ et } \forall p \in \N, f^{(p+1)} = f^{(p)} \circ f, \text{ on pourra considérer la suite } (f^{(n)}(x), f^{(n)}(y))_{n \in \N} \in (K^2)^\N\big)$
+  \item En déduire que $f$ est une isométrie $\big[\text{i.e. } \forall (x, y) \in K^2, \|f(x) - f(y)\| = \|x - y\|\big]$
+  \item Mq $f$ est surjective
+\end{enumerate}
+\end{statementbox}
+
+\begin{solution}
+\partanswer{a)}
+On définit $\begin{cases} x_0 = x \\ y_0 = y \end{cases}$ et $\forall n \in \N \begin{cases} x_{n+1} = f(x_n) \\ y_{n+1} = f(y_n) \end{cases}$ de sorte que $\begin{cases} x_n = f^{(n)}(x) \\ y_n = f^{(n)}(y) \end{cases}$
+Soit $(n, m) \in \N^2 / m > n$
+$\|x_m - x_n\| = \|f^{(m)}(x) - f^{(n)}(x)\| \geq \|f^{(m-1)}(x) - f^{(n-1)}(x)\| \geq \dots \geq \|f^{(m-n)}(x) - x\|$
+$((x_n, y_n))_n$ est à valeurs dans $K^2$ qui est compact pour la norme produit
+On peut extraire $(x_{\sigma(n)}, y_{\sigma(n)}) \xrightarrow[n \to +\infty]{} (x', y')$
+alors $x_{\sigma(n+1)} - x_{\sigma(n)} \xrightarrow[n \to +\infty]{} 0$, $y_{\sigma(n+1)} - y_{\sigma(n)} \xrightarrow[n \to +\infty]{} 0$
+et donc pour $\varepsilon > 0 : \exists n \in \N / \begin{cases} \|x_{\sigma(n+1)} - x_{\sigma(n)}\| < \varepsilon \\ \text{et } \|y_{\sigma(n+1)} - y_{\sigma(n)}\| < \varepsilon \end{cases}$
+Donc $\|f^{(\sigma(n+1) - \sigma(n))}(x) - x\| \leq \underbrace{\|f^{(\sigma(n+1))}(x) - f^{(\sigma(n))}(x)\|}_{= \|x_{\sigma(n+1)} - x_{\sigma(n)}\| < \varepsilon}$
+On pose donc $p = \sigma(n+1) - \sigma(n) \in \N^*$
+On a bien $\|x - f^{(p)}(x)\| < \varepsilon$
+et de même $\|y - f^{(p)}(y)\| < \varepsilon$
+
+\partanswer{b)}
+Soit $(x, y) \in K^2$, on a déjà $\|f(x) - f(y)\| \geq \|x - y\|$
+Soit $\varepsilon > 0$ et $p$ définit dans a)
+Alors $\|x - y\| \leq \|f(x) - f(y)\| \leq \|f^{(p)}(x) - f^{(p)}(y)\|$
+$\leq \|x - y\| + \underbrace{\|f^{(p)}(x) - x\|}_{< \varepsilon} + \underbrace{\|f^{(p)}(y) - y\|}_{< \varepsilon}$
+$< \|x - y\| + 2\varepsilon$
+Ceci valant quelque soit $\varepsilon > 0$, on a $\|x - y\| = \|f(x) - f(y)\|$
+Donc $f$ est une isométrie
+
+\partanswer{c)}
+$f$ est continue car $1$-lipschitzienne, $K$ étant compact, $f(K)$ est compact et donc fermé
+Soit $x \in K$ et $\varepsilon > 0$, d'après le a)
+$\exists p \in \N^* / \|x - \underbrace{f^{(p)}(x)}_{\in f(K)}\| < \varepsilon$, donc $x \in \overline{f(K)} = f(K)$ car $f(K)$ est fermé
+Donc $f$ est surjective
+\end{solution}
+
+\exercise{10}{}
+
+\begin{statementbox}
+10| Soient $(K_1, K_2, K_3)$ trois compacts $\neq \emptyset$ de $\R^2$ / aucune droite ne les coupe simultanément.
+Mq il existe un cercle de rayon minimal qui les rencontre tous les trois, y a-t-il unicité ?
+\end{statementbox}
+
+\begin{solution}
+\noindent
+\begin{minipage}{0.44\textwidth}
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+  \draw (0, 0) circle (1.35);
+  % K1
+  \draw[smooth cycle, tension=0.7] plot coordinates {(-1.5, 0.8) (-1.8, 0.3) (-1.3, 0.0) (-1.0, 0.4)};
+  \node at (-1.45, 0.55) {\tiny $K_1$};
+  \filldraw (-1.27, 0.45) circle (1pt) node[below left=-2pt] {\tiny $M_1$};
+  % K2
+  \draw[smooth cycle, tension=0.7] plot coordinates {(1.0, 1.1) (1.6, 1.0) (1.7, 0.4) (1.1, 0.5)};
+  \node at (1.4, 0.85) {\tiny $K_2$};
+  \filldraw (1.2, 0.62) circle (1pt) node[right=-1pt] {\tiny $M_2$};
+  % K3
+  \draw[smooth cycle, tension=0.7] plot coordinates {(-0.7, -1.2) (-0.2, -1.0) (0.3, -1.4) (-0.3, -1.6)};
+  \node at (-0.45, -1.25) {\tiny $K_3$};
+  \filldraw (0, -1.35) circle (1pt) node[below right=-2pt] {\tiny $M_3$};
+  % Center and radius
+  \filldraw (0, 0) circle (1pt) node[below=-1pt] {\tiny $C(M_1, M_2, M_3)$};
+  \draw (0, 0) -- (0.95, 0.95) node[midway, above left=-2pt] {\tiny $r(M_1, M_2, M_3)$};
+\end{tikzpicture}
+\end{center}
+\end{minipage}
+\hfill
+\begin{minipage}{0.53\textwidth}
+Soient $(M_1, M_2, M_3) \in K_1 \times K_2 \times K_3$ \\
+Par hypothèse : $M_1, M_2$ et $M_3$ ne sont pas alignés \\
+On peut considérer $C(M_1, M_2, M_3)$ le centre du cercle contenant le triangle $M_1 M_2 M_3$ et $r(M_1, M_2, M_3)$ le rayon correspondant
+\end{minipage}
+
+$r(M_1, M_2, M_3) = \|M_1 - C(M_1, M_2, M_3)\|_2$
+Si on mq $\left.\begin{array}{l} C : K_1 \times K_2 \times K_3 \to E \\ (M_1, M_2, M_3) \mapsto C(M_1, M_2, M_3) \end{array}\right\}$ est continue, alors :
+$\left.\begin{array}{l} r : K_1 \times K_2 \times K_3 \to E \\ (M_1, M_2, M_3) \mapsto r(M_1, M_2, M_3) \end{array}\right\}$ le sera aussi et $K_1 \times K_2 \times K_3$ est compact donc $r$ atteint son minimum
+Soit $(i, j) \in \llbracket 1, 3 \rrbracket^2, i \neq j, M_i \binom{x_i}{y_i} \in K_i$
+$M\binom{x}{y} \in \text{la médiatrice de } (M_i, M_j) \text{ ssi (en notant } M'_{ij} := \frac{M_i + M_j}{2} \text{ le milieu de } [M_i, M_j]\text{)}$
+$(\overrightarrow{M M'_{ij}} \mid \overrightarrow{M_i M_j}) = 0$
+$\text{ssi } \left(x - \left(\frac{x_i + x_j}{2}\right)\right) \times (x_j - x_i) + \left(y - \left(\frac{y_i + y_j}{2}\right)\right) \times (y_j - y_i) = 0$
+
+$C(M_1, M_2, M_3) = \binom{x}{y}$ vérifie
+\[
+\begin{cases}
+  x(x_1 - x_2) + y(y_1 - y_2) = \frac{x_1^2 - x_2^2}{2} + \frac{y_1^2 - y_2^2}{2} \\
+  x(x_1 - x_3) + y(y_1 - y_3) = \frac{x_1^2 - x_3^2}{2} + \frac{y_1^2 - y_3^2}{2}
+\end{cases}
+\]
+Or $\begin{pmatrix} x_1 - x_2 & y_1 - y_2 \\ x_1 - x_3 & y_1 - y_3 \end{pmatrix} = \operatorname{Mat}(\overrightarrow{M_2 M_1}, \overrightarrow{M_3 M_1})^T \in GL_2(\R)$ car $\overrightarrow{M_1 M_2} \nparallel \overrightarrow{M_2 M_3}$
+La résolution du système donne $(x, y)$ comme des fonctions rationnelles en fonction de $(x_i, y_i)_{1 \leq i \leq 3}$, donc continue en fonction de $(M_1, M_2, M_3)$
+Ainsi $r$ est continue et atteint son min dans $K_1 \times K_2 \times K_3$
+
+\noindent
+\begin{minipage}{0.48\textwidth}
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+  \draw (0, 0) circle (1.2);
+  \coordinate (M1) at (0, 1.2);
+  \coordinate (M2) at (0, -1.2);
+  \coordinate (A1) at ({1.2*cos(30)}, {1.2*sin(30)});
+  \coordinate (A2) at ({1.2*cos(150)}, {1.2*sin(150)});
+  \coordinate (B1) at ({1.2*cos(-30)}, {1.2*sin(-30)});
+  \coordinate (B2) at ({1.2*cos(-150)}, {1.2*sin(-150)});
+  \draw (M1) -- (B1) -- (B2) -- cycle;
+  \draw (M2) -- (A1) -- (A2) -- cycle;
+  \draw (M1) -- (M2);
+  \filldraw (M1) circle (1.2pt) node[above] {\tiny $M_1 = K_1 = \{M_1\}$};
+  \filldraw (M2) circle (1.2pt) node[below right=-1pt] {\tiny $M_2$};
+  \node[right] at (0.35, -1.3) {\tiny $K_2 = \{M_2\}$};
+  \draw[smooth, tension=0.7] plot coordinates {(-1.35, -0.7) (-0.7, -1.45) (-0.2, -1.7)};
+  \node[below] at (-0.6, -1.5) {\tiny $K_3$};
+\end{tikzpicture}
+\end{center}
+\end{minipage}
+\hfill
+\begin{minipage}{0.48\textwidth}
+Il n'y a pas unicité d'après la figure
+\end{minipage}
+\end{solution}
+
+\exercise{17}{evn 1}
+
+\begin{statementbox}
+17 (evn 1)| Soit $E = \C[X]$ muni de $\left\|\sum_{k \in \N} a_k X^k\right\|_\infty = \max_{k \in \N} |a_k|$, soit $z_0 \in \C$
+Soit $\left.\begin{array}{l} \varphi : E \to \C \\ P \mapsto P(z_0) \end{array}\right\}$ $\varphi$ est-elle continue ? si oui, calculer $\|\varphi\|_{op}$
+\end{statementbox}
+
+\begin{solution}
+$\varphi$ est clairement linéaire
+Soit $P = \sum_{k=0}^n a_k X^k \in E$
+$|\varphi(P)| = |P(z_0)| = \left|\sum_{k=0}^n a_k {z_0}^k\right| \leq \sum_{k=0}^n |a_k {z_0}^k| \leq \|P\|_\infty \sum_{k=0}^n |z_0|^k$
+si $|z_0| < 1 : |\varphi(P)| \leq \|P\|_\infty \times \frac{1}{1 - |z_0|}$ donc $\varphi$ est continue et $\|\varphi\|_{op} \leq \frac{1}{1 - |z_0|}$
+Si $z_0 = |z_0| e^{i\theta_0}$ avec $\theta_0 \in \R$
+Soit $n \in \N$, posons $P_n := \sum_{k=0}^n e^{-i k \theta_0} X^k$, on a $\|P_n\|_\infty = 1$
+et $\varphi(P_n) = \sum_{k=0}^n |z_0|^k \xrightarrow[n \to +\infty]{} \frac{1}{1 - |z_0|}$
+Donc $\|\varphi\|_{op} = \frac{1}{1 - |z_0|}$
+
+Si $|z_0| \geq 1$, de même (avec $z_0 = |z_0| e^{i\theta_0}$ avec $\theta_0 \in \R$ et $\forall n \in \N \quad P_n = \sum_{k=0}^n e^{-i k \theta_0} X^k$)
+$\varphi(P_n) = \sum_{k=0}^n |z_0|^k \xrightarrow[n \to +\infty]{} +\infty$ : $\varphi$ n'est pas bornée sur $S_{\|\cdot\|_\infty}(0, 1)$
+Donc $\varphi$ n'est pas continue
+\end{solution}
+
+\exercise{19}{}
+
+\begin{statementbox}
+19| Soit $E = \mathcal{C}^0([0, 1], \R)$ muni de $\|\cdot\|_\infty$, et $0 < a < b < 1$
+On définit $\left.\begin{array}{l} u : E \to E \\ f \mapsto u(f) / \forall x \in [0, a] \cup [b, 1] : u(f)(x) = f(x) \\ \phantom{f \mapsto u(f) / } u(f) \text{ est affine sur } [a, b] \end{array}\right\}$
+\begin{enumerate}[label=\alph*)]
+  \item Mq $u$ est continue et calculer $\|u\|_{op}$
+  \item Éléments propres de $u$
+\end{enumerate}
+\end{statementbox}
+
+\begin{solution}
+\partanswer{a)}
+si $f$ est continue, $u(f)$ l'est (elle l'est sur $[0, a] \cup [b, 1]$ et sur $[a, b]$ :
+\[ \forall x \in [a, b] : u(f)(x) = \underbrace{\frac{x - a}{b - a}}_{\geq 0} f(b) + \underbrace{\frac{b - x}{b - a}}_{\geq 0} f(a) \text{ )} \]
+De plus $u$ est linéaire et $\forall x \in [a, b]$
+$|u(f)(x)| \leq \frac{x - a}{b - a} \|f\|_\infty + \frac{b - x}{b - a} \|f\|_\infty = \|f\|_\infty$ donc $\|u(f)\|_\infty \leq \|f\|_\infty$
+$u$ est continue et $\|u\|_{op} \leq 1$ ; pour $f = 1$ on a égalité
+\end{solution}
+
+\exercise{20}{}
+
+\begin{statementbox}
+20| Soit $(E, \|\cdot\|)$ un $\mathbb{K}$-e.v.n. ; $\varphi$ une forme linéaire continue de $E \to \mathbb{K} / \|\varphi\|_{op}$ n'est pas atteinte $\big[\text{i.e. } \forall x \in E \setminus \{0\}, |\varphi(x)| < \|\varphi\|_{op} \|x\|\big]$
+Soit $H = \operatorname{Ker} \varphi$, $x_0 \in E \setminus H$
+\begin{enumerate}[label=\alph*.)]
+  \item Justifier que $H$ est fermé, et que $\forall y \in H$, $|\varphi(x_0)| = |\varphi(x_0 - y)| < \|\varphi\|_{op} \|x_0 - y\|$
+  \item Soit $(z_n)_{n \in \N} \in S(0, 1)^\N / \lim_{n \to +\infty} |\varphi(z_n)| = \|\varphi\|_{op}$ \\
+  Soit $\forall n \in \N$ $(y_n, \lambda_n) \in H \times \mathbb{K}$, $z_n = y_n + \lambda_n x_0$ ; évaluons $\lim_{n \to +\infty} |\lambda_n \varphi(x_0)|$ et $\lim_{n \to +\infty} \left\|x_0 + \frac{y_n}{\lambda_n}\right\|$ ; en déduire $d(x_0, H)$. Est-elle atteinte ?
+  \item \underline{Ex} : Soit $E = \left\{(u_n)_{n \in \N} \in \R^\N / \lim_{n \to +\infty} u_n = 0\right\}$ muni de $\|(u_n)_{n \in \N}\|_\infty = \sup_{n \in \N} |u_n|$. \\
+  Justifier que $\left.\begin{array}{l} \varphi : E \to \R \\ u = (u_n)_{n \in \N} \mapsto \sum_{n=0}^{+\infty} \frac{u_n}{2^n} \end{array}\right\}$ est une forme linéaire continue, calculer $\|\varphi\|_{op}$ est-elle atteinte ? \\
+  Soit $H = \operatorname{Ker} \varphi$ et $v = \left(\frac{1}{n + 1}\right)_{n \in \N}$, $d(v, H)$ est-elle atteinte ?
+\end{enumerate}
+\end{statementbox}
+
+\begin{solution}
+\partanswer{a.)}
+$\varphi$ est continue et $H = \varphi^{-1}(\{0\})$ est fermé (notons que $H \neq E$ car sinon $\varphi = 0$ et $\|\varphi\|_{op}$ est atteinte en tout point de $S_E(0, 1)$)
+Soit $y \in H$,
+$|\varphi(x_0)| = |\varphi(x_0) - \overbrace{\varphi(y)}^{0}| = |\varphi(x_0 - y)|$ et $x_0 \notin H$, donc $x_0 - y \neq 0$
+$< \|\varphi\|_{op} \times \|x_0 - y\|$
+Cela implique : $\|x_0 - y\| > \frac{|\varphi(x_0)|}{\|\varphi\|_{op}}$
+
+\partanswer{b.)}
+$(z_n)_{n \in \N}$ est bien définie car $\|\varphi\|_{op} = \sup_{z \in S_E(0, 1)} |\varphi(z)|$
+de plus $H$ étant un hyperplan et $x_0 \notin H : E = H \oplus \mathbb{K} x_0$
+D'où l'existence de $y_n$ et $\lambda_n$
+On a $\forall n \in \N : |\varphi(z_n)| = |\varphi(y_n) + \lambda_n \varphi(x_0)| = |\lambda_n| \times |\varphi(x_0)| \xrightarrow[n \to +\infty]{} \|\varphi\|_{op} > 0$
+En particulier, $\exists n_0 \in \N / \forall n \geq n_0, |\lambda_n| > 0$. On a $\forall n \geq n_0 :$
+\[ \underbrace{\left\|x_0 + \frac{y_n}{\lambda_n}\right\|}_{\left\|x_0 - \underbrace{\left(-\frac{y_n}{\lambda_n}\right)}_{\in H}\right\|} = \frac{\|z_n\|}{|\lambda_n|} = \frac{1}{|\lambda_n|} \xrightarrow[n \to +\infty]{} \frac{|\varphi(x_0)|}{\|\varphi\|_{op}} \]
+D'après a.) : $\frac{|\varphi(x_0)|}{\|\varphi\|_{op}}$ (minorant de $(\|x_0 - y\|)_{y \in H}$ et d'après ce qu'on vient de voir)
+$= d(x_0, H)$ Non atteinte par a.)
+
+\partanswer{c.)}
+$\varphi$ est définie car si $\lim_{n \to +\infty} u_n = 0 : \left|\frac{u_n}{2^n}\right| = \underset{n \to +\infty}{o}\left(\frac{1}{2^n}\right)$
+donc $\sum_{n \in \N} \frac{u_n}{2^n}$ \tikz[baseline=(char.base)]{\node[shape=circle,draw,inner sep=1.2pt] (char) {cv abs};}, $\varphi$ est clairement linéaire
+Soit $u = (u_n)_{n \in \N} \in E$
+\[ |\varphi(u)| = \left|\sum_{n=0}^{+\infty} \frac{u_n}{2^n}\right| \leq \sum_{n=0}^{+\infty} \frac{|u_n|}{2^n} \leq \|u\|_\infty \times \underbrace{\sum_{n=0}^{+\infty} \frac{1}{2^n}}_{2} \leq 2 \|u\|_\infty \]
+D'où la continuité de $\varphi$ et $\|\varphi\|_{op} \leq 2$
+Pour $N \in \N$, soit $u^{(N)} = (\underbrace{1, \dots, 1}_{N}, 0, \dots, 0, \dots)$
+i.e. $\forall n \in \N : u_n^{(N)} = 1$ si $n \leq N$, $= 0$ sinon
+et $\varphi(u^{(N)}) = \sum_{n=0}^N \frac{1}{2^n} \xrightarrow[N \to +\infty]{} 2$, $\|u^{(N)}\|_\infty = 1$, donc $\|\varphi\|_{op} = 2$
+
+Soit $u = (u_n)_{n \in \N} \in E \setminus \{0\}$ tq $|\varphi(u)| = 2 \|u\|_\infty$, alors :
+\[ \left|\sum_{n=0}^{+\infty} \frac{u_n}{2^n}\right| = \sum_{n=0}^{+\infty} \frac{|u_n|}{2^n} = \|u\|_\infty \times \sum_{n=0}^{+\infty} \frac{1}{2^n}. \]
+Donc tous les termes sont de même signe et $\forall n \in \N$ $|u_n| = \|u\|_\infty > 0$ ce qui contredit $\lim_{n \to +\infty} u_n = 0$
+Ainsi $\|\varphi\|_{op}$ n'est pas atteinte
+$\star \quad \varphi(v) = \sum_{n=0}^{+\infty} \frac{1}{(n + 1) 2^n} > 0$ d'où $v \notin H$ ; d'après a.) et b.)
+$d(v, H)$ n'est pas atteinte.
+
+\begin{remarkbox}
+\underline{Rem} : Si $E$ est de dimension finie, $\overline{B_E(0, 1)}$ est compacte (car fermée bornée en dim finie)
+Soit $u \in \mathcal{L}(E, F)$ $u$ est continue car $\dim E < +\infty$
+$\|u\|_{op} = \sup_{x \in \overline{B_E(0, 1)}} \|u(x)\|_F$ est atteinte car $\left.\begin{array}{l} \overline{B_E(0, 1)} \to \R \\ x \mapsto \|u(x)\|_F \end{array}\right\}$ est continue
+\end{remarkbox}
+\end{solution}
+
+\exercise{12}{}
+
+\begin{statementbox}
+12| Soit $(E, \|\cdot\|)$ un $\mathbb{K}$-e.v.n de dim finie ; $u \in \mathcal{L}(E)$
+On suppose que $(u^p)_{p \in \N}$ est bornée $\big[\text{i.e. } \exists M > 0, \forall p \in \N \|u^p\|_{op} \leq M\big]$
+Soit pour $p \in \N^* : v_p = \frac{\mathrm{id}_E + u + \dots + u^{p-1}}{p}$ \quad $[\text{À RETENIR}]$
+\begin{enumerate}[label=\alph*.)]
+  \item Déterminer (en justifiant) $\lim_{p \to +\infty} v_p \circ (u - \mathrm{id}_E)$
+  \item Mq $E = \operatorname{Ker}(u - \mathrm{id}_E) \oplus \operatorname{Im}(u - \mathrm{id}_E)$
+  \item Mq $(v_p)_{p \in \N}$ \tikz[baseline=(char.base)]{\node[shape=circle,draw,inner sep=1.2pt] (char) {cv};} vers le projecteur $\pi$ sur $\operatorname{Ker}(u - \mathrm{id}_E) // \text{ à } \operatorname{Im}(u - \mathrm{id}_E)$
+\end{enumerate}
+\end{statementbox}
+
+\begin{solution}
+\partanswer{a.)}
+Soit $p \in \N^*$
+$v_p \circ (u - \mathrm{id}_E) = \frac{1}{p} (u^p - \mathrm{id}_E)$ or $(u^p - \mathrm{id}_E)_{p \in \N}$ est bornée, donc :
+\[ \lim_{p \to +\infty} (v_p \circ (u - \mathrm{id}_E)) = 0 \]
+
+\partanswer{b.)}
+D'après le Thm du rang
+$\dim E = \dim \operatorname{Ker}(u - \mathrm{id}_E) + \dim \operatorname{Im}(u - \mathrm{id}_E)$
+pour mq $E = \operatorname{Ker}(u - \mathrm{id}_E) \oplus \operatorname{Im}(u - \mathrm{id}_E)$, il suffit de mq la somme est directe
+Soit $x \in \operatorname{Ker}(u - \mathrm{id}_E) \cap \operatorname{Im}(u - \mathrm{id}_E)$, on a $u(x) = x$ et $\exists y \in E$, $x = (u - \mathrm{id}_E)(y)$. Il vient $\forall p \in \N^* \quad v_p(x) = v_p \circ (u - \mathrm{id}_E)(y)$
+et $\|v_p(x)\| \leq \underbrace{\|v_p \circ (u - \mathrm{id}_E)\|}_{\xrightarrow[p \to +\infty]{} 0} \times \|y\|$ donc $\lim_{p \to +\infty} v_p(x) = 0$
+Or $u(x) = x$, donc $\forall k \in \N : u^k(x) = x$ et $v_p(x) = \frac{p x}{p} = x$ ;
+Lorsque $p \to +\infty : x = 0$
+La somme est directe, donc $\operatorname{Ker}(u - \mathrm{id}_E) \oplus \operatorname{Im}(u - \mathrm{id}_E) = E$
+
+\partanswer{c.)}
+Soit $x \in E$ écrivons $x = x_1 + x_2$ avec $\begin{cases} x_1 \in \operatorname{Ker}(u - \mathrm{id}_E) \quad (\pi(x)) \\ x_2 \in \operatorname{Im}(u - \mathrm{id}_E) \end{cases}$
+$\exists y \in E / x_2 = (u - \mathrm{id}_E)(y)$
+Comme $x_1 \in \operatorname{Ker}(u - \mathrm{id}_E)$, de même qu'en b.) :
+$\forall p \in \N^* \quad v_p(x_1) = x_1$ et $v_p(x_2) = v_p \circ (u - \mathrm{id}_E)(y) \xrightarrow[p \to +\infty]{} 0$
+donc $\lim_{p \to +\infty} v_p(x) = \pi(x)$
+$\star$ Soit $(\varepsilon_1, \dots, \varepsilon_n)$ une base de $E$ ; on munit $E$ de $\left\|\sum_{i=1}^n x_i \varepsilon_i\right\|_\infty = \max_{1 \leq i \leq n} |x_i|$
+Soit $x = \sum_{i=1}^n a_i \varepsilon_i \in E$ ; on a $\|(v_p - \pi)(x)\|_\infty = \left\|\sum_{i=1}^n a_i (v_p - \pi)(\varepsilon_i)\right\|_\infty \leq \|x\|_\infty \times \sum_{i=1}^n \|(v_p - \pi)(\varepsilon_i)\|_\infty$
+Donc $\|v_p - \pi\|_{op} \leq \underbrace{\sum_{i=1}^n \|(v_p - \pi)(\varepsilon_i)\|}_{\xrightarrow[p \to +\infty]{} 0}$ et $\lim_{p \to +\infty} v_p = \pi$ (au sens de $\|\cdot\|_{op}$)
+\end{solution}
