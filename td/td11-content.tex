@@ -1,0 +1,771 @@
+% Transcription littérale du TD 11.
+% Les abréviations et l'ordre des raisonnements de la copie sont conservés.
+
+\exercise{6}{ENS}
+
+\begin{statementbox}
+Lundi 30 Novembre 2026
+
+6| (ENS) Soit $(\alpha, \beta) \in [0, 1[^2$, $n \in \N^*$, on munit $\R^n$ d'une norme $\|\cdot\|$, soit $|||\cdot|||$ la norme subordonnée sur $\mathcal{M}_n(\R)$ $\big[\text{i.e. } \forall M \in \mathcal{M}_n(\R), |||M||| = \sup_{X \in \mathcal{M}_{n,1}(\R) \setminus \{0\}} \frac{\|MX\|}{\|X\|}\big]$
+Soit $(A, B) \in \mathcal{M}_n(\R) / |||A - I_n||| \leq \alpha$ et $|||B - I_n||| \leq \beta$, \underline{$A \neq I_n$}
+\begin{enumerate}[label=\alph*]]
+  \item Mq $A$ et $B$ sont inversibles, et que $|||A^{-1}||| \leq \frac{1}{1 - \alpha}$, $|||B^{-1}||| \leq \frac{1}{1 - \beta}$
+  \item Mq $|||A B A^{-1} B^{-1} - I_n||| \leq \frac{2\beta}{(1 - \alpha)(1 - \beta)} |||A - I_n|||$ $\big[\text{On pourra remarquer que } AB - BA = (A - I_n)(B - I_n) - (B - I_n)(A - I_n)\big]$ \\
+  En déduire que si $\alpha \leq \frac{1}{4}$ et $\beta \leq \frac{1}{4}$, alors $|||A B A^{-1} B^{-1} - I_n||| < |||A - I_n|||$
+  \item Soit $G = \operatorname{gr}\{A, B\}$ (sous-groupe de $GL_n(\C)$), mq si $G$ est discret, $\exists C \in G \setminus \{I_n\} / \forall M \in G, MC = CM$ \\
+  $\big[\text{On pourra montrer que } \overline{B_{|||\cdot|||}(I_n, \frac{1}{4})} \cap (G \setminus \{I_n\}) \text{ est fini } \neq \emptyset\big]$.
+\end{enumerate}
+\end{statementbox}
+
+\begin{solution}
+\partanswer{a]}
+On a $\forall X \in \mathcal{M}_{n,1}(\R), \|AX - X\| \leq \alpha \|X\| \underset{\text{si } X \neq 0}{<} \|X\|$
+Si $AX = 0$ et $X \neq 0$, alors $\|X\| < \|X\|$ ce qui ne se peut.
+Donc \underline{$A \in GL_n(\R)$}. (Idem pour $B$).
+Soit $Y \in \mathcal{M}_{n,1}(\R)$, posons $X = A^{-1} Y$
+On a $Y = AX = (A - I_n + I_n)X = X - (I_n - A)X$
+Donc $\|Y\| \geq \|X\| - \|(I_n - A)X\|$
+$\geq \|X\| - |||I_n - A||| \|X\|$
+$\geq \|X\| (1 - \alpha) = \underbrace{(1 - \alpha)}_{> 0} \|A^{-1} Y\|$
+D'où $\|A^{-1} Y\| \leq \frac{1}{1 - \alpha} \|Y\|$
+et $|||A^{-1}||| \leq \frac{1}{1 - \alpha}$
+
+\begin{remarkbox}
+\underline{Rem} : On peut aussi observer que $|||\cdot|||$ est sous-multiplicative, et justifier que, puisque $|||A - I_n||| < 1$
+\[ A^{-1} = (I_n - (I_n - A))^{-1} = \sum_{k=0}^{+\infty} (I_n - A)^k \]
+Donc $|||A^{-1}||| \leq \sum_{k=0}^{+\infty} \alpha^k = \frac{1}{1 - \alpha}$.
+\end{remarkbox}
+
+\partanswer{b]}
+On a $AB - BA = (A - I_n)(B - I_n) - (B - I_n)(A - I_n)$
+Et $A B A^{-1} B^{-1} - I_n = (AB - BA) A^{-1} B^{-1}$
+$= \big((A - I_n)(B - I_n) - (B - I_n)(A - I_n)\big) A^{-1} B^{-1}$
+Donc $|||A B A^{-1} B^{-1} - I_n||| \leq |||A^{-1}||| |||B^{-1}||| \times 2 |||A - I_n||| |||B - I_n|||$
+$\leq \frac{2\beta}{(1 - \alpha)(1 - \beta)} |||A - I_n|||$
+Soit $\alpha \leq \frac{1}{4}$ et $\beta \leq \frac{1}{4}$, $\frac{2\beta}{(1 - \alpha)(1 - \beta)} \leq \frac{2/4}{(1 - 1/4)^2} = \frac{8}{9} < 1$
+et $A \neq I_n$ donc $|||A B A^{-1} B^{-1} - I_n||| < |||A - I_n|||$
+
+\partanswer{c]}
+Soit $\mathcal{A} := \overline{B_{|||\cdot|||}(I_n, \frac{1}{4})} \cap (G \setminus \{I_n\}) \neq \emptyset$ car $A \in \mathcal{A}$
+D'après a] $\mathcal{A} \subset \overline{B_{|||\cdot|||}(I_n, \frac{1}{4})} \subset GL_n(\R)$
+Si $\mathcal{A}$ est infini, soit $(M_k)_{k \in \N} \in \mathcal{A}^\N$ une suite injective
+Elle est bornée en dimension finie, donc il existe $\sigma : \N \to \N$ strictement croissante tel que $(M_{\sigma(k)})_k$ cv vers $M \in \mathcal{M}_n(\R)$ et $\overline{B_{|||\cdot|||}(I_n, 1/4)}$ est fermé, donc $M \in \overline{B_{|||\cdot|||}(I_n, 1/4)} \subset GL_n(\R)$
+Par continuité de $M \mapsto M^{-1}$, $(M_{\sigma(k)}^{-1})_k$ cv vers $M^{-1}$
+et $\underbrace{(M_{\sigma(k+1)} M_{\sigma(k)}^{-1})_{k \in \N}}_{\in (G \setminus \{I_n\})^\N \text{ car } (M_p)_{p \in \N} \text{ est injective}}$ cv vers $I_n$
+Or, $I_n$ est isolé dans $G$, donc $\exists \varepsilon > 0 / B_{|||\cdot|||}(I_n, \varepsilon) \cap G = \{I_n\}$, ce qui contredit $\lim_{k \to +\infty} M_{\sigma(k+1)} M_{\sigma(k)}^{-1} = I_n$
+Donc $\mathcal{A}$ est fini $\neq \emptyset$, on peut considérer $C \in \mathcal{A} / |||C - I_n||| = \min_{M \in \mathcal{A}} |||M - I_n||| \leq \frac{1}{4}$
+D'après b], avec $C$ à la place de $A$ :
+$|||\underbrace{C A C^{-1} A^{-1}}_{\in G} - I_n||| < |||C - I_n|||$, nécessairement $C A C^{-1} A^{-1} = I_n$ et $CA = AC$
+De même pour $B$ ($CB = BC$)
+Soit $H = \{M \in G / MC = CM\}$ sous-groupe de $G$ contenant $A$ et $B$, donc $H = G$.
+Ainsi $\forall M \in G, CM = MC$.
+\end{solution}
+
+\exercise{8}{}
+
+\begin{statementbox}
+8| Soit $(E, \|\cdot\|)$ un $\R$-evn, $A$ une partie compacte, convexe $\neq \emptyset$. Soit $f : A \to A$ $1$-lipschitzienne
+\begin{enumerate}[label=\alph*]]
+  \item Soit $a_0 \in A$ ; on définit $\forall n \in \N^*, \forall a \in A : f_n(a) = \frac{1}{n} f(a_0) + \left(1 - \frac{1}{n}\right) f(a)$ \\
+  Mq $\forall n \in \N^*, f_n(A) \subset A$ et que $f_n$ est $\left(1 - \frac{1}{n}\right)$-lipschitzienne \\
+  En déduire que $f_n$ admet un (unique) pt fixe $a_n \in A$.
+  \item Mq $f$ admet au moins un point fixe $x \in A$. Y a-t-il unicité ?
+  \item On suppose que $\|\cdot\|$ est une norme euclidienne, mq $C := \{\text{pt fixes de } f\}$ est convexe
+\end{enumerate}
+\end{statementbox}
+
+\begin{solution}
+\partanswer{a]}
+Soit $n \in \N^*, a \in A$. Comme $f(a_0) \in A$ et $f(a) \in A$, par convexité $\frac{1}{n} f(a_0) + \left(1 - \frac{1}{n}\right) f(a) \in A$.
+Donc $f_n(A) \subset A$.
+Soit $(a, b) \in A^2 : \|f_n(a) - f_n(b)\| = \left(1 - \frac{1}{n}\right) \|f(a) - f(b)\| \leq \left(1 - \frac{1}{n}\right) \|a - b\|$
+Donc $f_n$ est $\left(1 - \frac{1}{n}\right)$-lipschitzienne.
+Si $a \neq b : \|f_n(a) - f_n(b)\| < \|a - b\|$, alors $f_n$ est contractante de $A \to A$ compact $\neq \emptyset$
+Donc $f_n$ admet un unique point fixe $a_n \in A$
+
+\partanswer{b]}
+$(a_n)_n$ est une suite de $A$, compact.
+On extrait $a_{\sigma(n)} \xrightarrow[n \to +\infty]{} x \in A$, on a $\forall n \in \N$
+$f_{\sigma(n)}(a_{\sigma(n)}) = a_{\sigma(n)} \quad (\sigma : \N \to \N \text{ strictement croissante})$
+d'où $\frac{1}{\sigma(n)} f(a_0) + \left(1 - \frac{1}{\sigma(n)}\right) f(a_{\sigma(n)}) = a_{\sigma(n)}$
+Quand $n \to +\infty$, comme $f$ est continue
+$f(x) = x$.
+Il n'y a pas nécessairement unicité : cf $f = \mathrm{id}_A$.
+
+\begin{remarkbox}
+\underline{Rem} : Sans la convexité :
+\[
+\left.\begin{array}{l}
+  \varphi : \mathbb{U} \to \mathbb{U} = S^1 \\
+  e^{i\theta} \mapsto e^{i(\theta + \pi)}
+\end{array}\right\} \longrightarrow S^1 \text{ est compact mais } \varphi \text{ n'a pas de points fixes.}
+\]
+\end{remarkbox}
+
+\partanswer{c]}
+Soient $a, b$ deux points fixes de $f$ et $t \in [0, 1]$
+Déjà : $\|f(a + t(b - a)) - \underbrace{f(a)}_{= a}\|_2 \leq t \|b - a\|_2 \quad [\text{car } f \text{ est } 1\text{-lipschitzienne}]$
+De même : $\|f(a + t(b - a)) - f(b)\|_2 \leq \|a + t(b - a) - b\|_2 = (1 - t) \|a - b\|_2$
+(on suppose $a \neq b$)
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+  \coordinate (A) at (0, 0);
+  \coordinate (B) at (2.8, 0);
+  \coordinate (M) at (1.0, 0);
+  \draw (A) -- (B);
+  \draw (M) arc (0:65:1.0);
+  \draw (M) arc (0:-65:1.0);
+  \draw (M) arc (180:120:1.8);
+  \draw (M) arc (180:240:1.8);
+  \filldraw (A) circle (1.2pt) node[below left] {\footnotesize $a$};
+  \filldraw (B) circle (1.2pt) node[below right] {\footnotesize $b$};
+  \filldraw (M) circle (1.2pt) node[below left] {\tiny $a + t(b - a)$};
+  \node[above left] at (0.5, 0.7) {\tiny $t\|b - a\|_2$};
+  \node[above right] at (1.3, 0.7) {\tiny $(1 - t)\|b - a\|_2$};
+\end{tikzpicture}
+\end{center}
+
+On a $\|b - a\|_2 = \|f(b) - f(a + t(b - a)) + f(a + t(b - a)) - f(a)\|_2$
+$\leq \|f(b) - f(a + t(b - a))\|_2 + \|f(a + t(b - a)) - f(a)\|_2$
+$\leq (1 - t) \|a - b\|_2 + t \|a - b\|_2 = \|a - b\|_2.$
+Donc $\|f(b) - f(a + t(b - a)) + f(a + t(b - a)) - f(a)\|_2 = \|f(b) - f(a + t(b - a))\|_2 + \|f(a + t(b - a)) - f(a)\|_2$
+D'après le cas d'égalité dans l'inégalité triangulaire pour $\|\cdot\|_2$.
+Ou bien : $f(b) = f(a + t(b - a)) = b$, dans ce cas $\|f(b) - f(a + t(b - a))\|_2 = (1 - t) \|b - a\|_2 = 0$ (car on a égalité partout) alors $t = 1$ et $a + t(b - a) = b = f(b)$.
+Ou bien : ($t \neq 0$), il existe $\lambda \geq 0$ tel que $f(a + t(b - a)) - a = \lambda (b - f(a + t(b - a)))$
+D'où : $\|f(a + t(b - a)) - a\|_2 = t \|b - a\|_2 = \|\lambda (b - f(a + t(b - a)))\|_2$
+$= \lambda \|b - f(a + t(b - a))\|_2$
+$= \lambda \underbrace{(1 - t)}_{> 0} \underbrace{\|b - a\|_2}_{> 0}$
+et $\lambda = \frac{t}{1 - t} (\geq 0)$.
+En reportant : $f(a + t(b - a)) - a = \frac{t}{1 - t} (b - f(a + t(b - a)))$
+Donc $\underbrace{\left(1 + \frac{t}{1 - t}\right)}_{= \frac{1}{1 - t}} f(a + t(b - a)) = a + \frac{t}{1 - t} b$
+Alors $f(a + t(b - a)) = (1 - t) a + t b = a + t(b - a)$
+\underline{Ccl} : l'ensemble des points fixes est convexe (pour une norme stricte).
+\end{solution}
+
+\exercise{29}{}
+
+\begin{statementbox}
+29| Soit $(E, \|\cdot\|)$ un $\R$-evn, $H$ un hyperplan dense dans $E$. Mq $E \setminus H$ est cpa.
+\end{statementbox}
+
+\begin{solution}
+\textbf{Lemme :} Soit $x \in E \setminus H$ et $h \in H$, alors $[x, x + h] \subset E \setminus H$. \\
+\textbf{Dém :} Soit $t \in [0, 1]$, si $x + th \in H$, comme $th \in H$, alors $x \in H$ ce qui ne se peut \\
+Donc $[x, x + h] \subset E \setminus H$.
+
+Soit $(a, b) \in (E \setminus H)^2$.
+$\exists (h_n)_{n \in \N} \in H^\N$ tq $\lim_{n \to +\infty} h_n = b - a$, de sorte que $\lim_{n \to +\infty} a + h_n = b$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+  \coordinate (A) at (0, 0);
+  \coordinate (H1) at (2.2, 0.3);
+  \coordinate (H2) at (2.4, 0.7);
+  \coordinate (H3) at (2.25, 0.95);
+  \coordinate (B) at (2.1, 1.1);
+  \draw (A) -- (H1) -- (H2) -- (H3);
+  \filldraw (A) circle (1.2pt) node[left] {\footnotesize $a$};
+  \filldraw (H1) circle (1.2pt) node[right] {\footnotesize $a + h_1$};
+  \filldraw (H2) circle (1.2pt) node[right] {\footnotesize $a + h_2$};
+  \filldraw (H3) circle (1.2pt) node[right] {\footnotesize $a + h_3$};
+  \filldraw (B) circle (1.2pt) node[above] {\footnotesize $b$};
+  \filldraw (1.2, 0.16) circle (1.2pt) node[below] {\footnotesize $\gamma(t)$};
+\end{tikzpicture}
+\end{center}
+
+Soit $\gamma : [0, 1] \to E$
+$t \mapsto \underbrace{\alpha_n}_{\in E} t + \underbrace{\beta_n}_{\in E} \quad \left.\begin{array}{l} \text{si } t \in \left[1 - \frac{1}{n}, 1 - \frac{1}{n+1}\right[ \text{ où} \\ n \in \N^* \text{ de sorte que} \\ \gamma\left(1 - \frac{1}{n}\right) = a + h_{n+1} \end{array}\right\} \text{ et } \gamma \text{ continue}$
+i.e. $\alpha_n \left(1 - \frac{1}{n}\right) + \beta_n = a + h_{n+1}$ et $\alpha_n \left(1 - \frac{1}{n+1}\right) + \beta_n = a + h_{n+2}$
+$\alpha_n \underbrace{\left(\frac{1}{n} - \frac{1}{n+1}\right)}_{-\frac{1}{n(n+1)}} = h_{n+2} - h_{n+1}, \qquad \alpha_n = n(n+1)[h_{n+2} - h_{n+1}]$
+et $\beta_n = a + h_{n+1} - n(n+1)[h_{n+2} - h_{n+1}]$
+et $\gamma(1) = b$.
+D'après le lemme, $\gamma([0, 1]) \subset E \setminus H$
+$\gamma$ est continue sur $[0, 1[$
+Soit $\varepsilon > 0 : \exists n_0 \in \N, \forall n \geq n_0, \|a + h_n - b\| \leq \varepsilon$
+
+\noindent
+\begin{minipage}{0.38\textwidth}
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+  \draw (0, 0) circle (1.0);
+  \node[above right] at (0.7, 0.7) {\tiny $\overline{B(b, \varepsilon)}$};
+  \filldraw (-0.1, -0.3) circle (1pt) node[left] {\tiny $b$};
+  \filldraw (0.5, 0.2) circle (1pt) node[right] {\tiny $a + h_n$};
+  \filldraw (0.4, -0.5) circle (1pt) node[right] {\tiny $a + h_{n+1}$};
+  \draw (0.5, 0.2) -- (0.4, -0.5);
+  \filldraw (0.45, -0.15) circle (1pt) node[left] {\tiny $\gamma(t)$};
+\end{tikzpicture}
+\end{center}
+\end{minipage}
+\hfill
+\begin{minipage}{0.58\textwidth}
+Comme $\overline{B(b, \varepsilon)}$ est convexe \\
+$\exists \alpha > 0 / \forall t \in [0, 1[$, \\
+si $\underbrace{|t - 1|}_{= 1 - t} \leq \alpha$ \\
+alors $t \in \left[1 - \frac{1}{n}, 1 - \frac{1}{n+1}\right[$ avec $n \geq n_0$ \\
+$\gamma(t) \in [a + h_n, a + h_{n+1}] \subset \overline{B(b, \varepsilon)}$ \\
+donc $\|\gamma(t) - b\| \leq \varepsilon$ \\
+Donc $\gamma$ est continue en $1$.
+\end{minipage}
+\end{solution}
+
+\exercise{51}{}
+
+\begin{statementbox}
+51| (red) Soit $n \in \N^*$, $\|\cdot\|$ une norme sur $\C^n$, $|||\cdot|||$ la norme subordonnée sur $\mathcal{M}_n(\C)$.
+$\big[\text{i.e. } \forall M \in \mathcal{M}_n(\C), |||M||| = \sup_{X \in \mathcal{M}_{n,1}(\C) \setminus \{0\}} \frac{\|MX\|}{\|X\|}\big]$
+Soit $G$ un sous-groupe de $GL_n(\C) / \exists k \in [0, 2[, \forall A \in G, |||A - I_n||| \leq k$
+\begin{enumerate}[label=\alph*)]
+  \item Soit $A \in G$, et $\lambda \in \operatorname{Sp}_{\C}(A)$, mq $|\lambda - 1| \leq k$ et que $|\lambda| = 1$ \\
+  $\big[\text{on remarquera que } \forall k \in \Z \; \lambda^k \in \operatorname{Sp}_{\C}(\underbrace{A^k}_{\in G})\big]$
+  \item Mq $\forall A \in G$, $A$ est diagonalisable.
+  \item Mq $\exists m \in \N^*, \forall A \in G, A^m = I_n$
+\end{enumerate}
+\end{statementbox}
+
+\begin{solution}
+\partanswer{a)}
+Soit $\lambda \in \operatorname{Sp}_{\C}(A), \exists X \neq 0 / AX = \lambda X$
+et $(A - I_n)X = (\lambda - 1)X$
+d'où $|\lambda - 1| \underbrace{\|X\|}_{\neq 0} \leq |||A - I_n||| \times \|X\|$
+donc $|\lambda - 1| \leq k \quad \text{et} \quad |\lambda| \leq 1 + k$
+$\forall p \in \Z, \quad A^p X = \lambda^p X \quad \text{donc} \quad \lambda^p \in \operatorname{Sp}_{\C}(A^p)$
+Donc $|\lambda|^p \leq 1 + k$, la suite $(|\lambda|^p)_{p \in \Z}$ étant bornée, on a : $\begin{cases} |\lambda| \leq 1 & (p \to +\infty) \\ |\lambda| \geq 1 & (p \to -\infty) \end{cases}$
+D'où $\boxed{|\lambda| = 1.}$
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+  \draw[->] (-1.5, 0) -- (2.1, 0);
+  \draw[->] (0, -1.4) -- (0, 1.4);
+  \draw (0, 0) circle (1.0);
+  \draw (1.0, 0) circle (1.2);
+  \node[below left] at (0, 0) {\tiny $O$};
+  \node[below left] at (-1.0, 0) {\tiny $-1$};
+  \node[below right] at (1.0, 0) {\tiny $1$};
+  \draw (1.0, 0) -- (1.6, 1.04) node[midway, below right=-2pt] {\tiny $k$};
+  \draw (0, 0) -- ({cos(74)}, {sin(74)}) node[above left=-1pt] {\tiny $e^{i\theta_0}$};
+  \draw (0, 0) -- ({cos(-74)}, {sin(-74)}) node[below left=-1pt] {\tiny $e^{-i\theta_0}$};
+  \draw (0.3, 0) arc (0:74:0.3) node[midway, right=-1pt] {\tiny $\theta_0$};
+\end{tikzpicture}
+\end{center}
+
+Il vient, si $\lambda = e^{i\theta}$, $\theta \in ]-\pi, \pi[$,
+$|\lambda - 1| = 2 \left|\sin \frac{\theta}{2}\right| \leq k$
+donc $\left|\sin \underbrace{\frac{\theta}{2}}_{\in ]-\pi/2, \pi/2[}\right| \leq \underbrace{\frac{k}{2}}_{< 1}$.
+Soit $\theta_0 = 2 \arcsin\left(\underbrace{\frac{k}{2}}_{\in [0, 1[}\right) \in [0, \pi[$
+On a : $\theta \in [-\theta_0, \theta_0]$
+
+\partanswer{b)}
+Notons $A = D + N$ avec $D$ diagonalisable $\operatorname{Sp}_{\C}(D) = \operatorname{Sp}_{\C}(A) \subset \mathbb{U}$
+et $N$ nilpotente d'indice $r$ ($N^{r-1} \neq 0, N^r = 0$)
+et $DN = ND$. donc par la formule du binôme, soit $p \in \N, p \geq r$,
+$A^p = \sum_{k=0}^{r-1} \binom{p}{k} D^{p-k} N^k$.
+$\exists Q \in GL_n(\C) / D = Q \begin{pmatrix} \lambda_1 & & 0 \\ & \ddots & \\ 0 & & \lambda_n \end{pmatrix} Q^{-1}$ avec $|\lambda_i| = 1$.
+$\forall p \in \Z, \quad D^p = Q \begin{pmatrix} \lambda_1^p & & 0 \\ & \ddots & \\ 0 & & \lambda_n^p \end{pmatrix} Q^{-1} \quad \text{et} \quad (D^p)_{p \in \Z} \text{ est bornée.}$
+Comme $\forall k \in \llbracket 0, r - 1 \rrbracket, \binom{p}{k} = \frac{p(p-1)\cdots(p-k+1)}{k!} \underset{p \to +\infty}{\sim} \frac{p^k}{k!}$
+$\forall p \geq r, \quad A^p = \underbrace{\binom{p}{r-1} D^{p-r+1} \underbrace{N^{r-1}}_{\neq 0}}_{\underset{p \to +\infty}{\sim} \frac{p^{r-1}}{(r-1)!} D^{p-r+1} N^{r-1}} + \underbrace{\sum_{k=0}^{r-2} \binom{p}{k} D^{p-k} N^k}_{\substack{= 0 \text{ si } r = 1 \\ = \underset{p \to +\infty}{O}(p^{r-2})}}$
+Or $(A^p)_{p \in \Z}$ est bornée donc $r = 1$ donc $N = 0$.
+$A = D$ est diagonalisable
+
+\partanswer{c)}
+Soit $A \in G$ et $\lambda \in \operatorname{Sp}_{\C}(A)$
+Notons $\lambda = e^{i\theta}$ et supposons $\frac{\theta}{\pi} \notin \mathbb{Q}$.
+Donc $\frac{\theta}{2\pi} \Z + \Z$ est dense dans $\R$
+Et $\theta \Z + 2\pi \Z$ aussi et
+$(\underbrace{e^{ip\theta}}_{\in \operatorname{Sp}_{\C}(A^p)})_{p \in \Z}$ est dense dans $\mathbb{U}$.
+Or $|e^{ip\theta} + 1| = |2 - (1 - e^{ip\theta})| \geq 2 - k > 0$
+$\exists p \in \Z / |e^{ip\theta} + 1| < 2 - k$ par densité
+ce qui ne se peut.
+D'où $\frac{\theta}{\pi} \in \mathbb{Q}$ : ceci valant pour toutes les valeurs propres de $A$ : $\exists \ell \in \N^* / \forall \lambda \in \operatorname{Sp}_{\C}(A), \lambda^\ell = 1$. Or $A$ est diagonalisable donc \underline{$A^\ell = I_n.$}
+Notons $I := \{\omega_*(\lambda) / \lambda \in \operatorname{Sp}_{\C}(A) / A \in G\} \subset \N^*$
+Supposons que $I$ n'est pas majoré :
+$\exists (\ell_p)_{p \in \N} \in I^\N / \lim_{p \to +\infty} \ell_p = +\infty$.
+Soit $p \in \N : \exists A \in G, \exists \lambda \in \operatorname{Sp}_{\C}(A) / \omega_*(\lambda) = \ell_p$
+Alors $(\lambda^s)_{s \in \Z} = \mathbb{U}_{\ell_p}$, donc $\exists s \in \Z, \lambda^s = e^{\frac{2\pi i}{\ell_p}} \xrightarrow[p \to +\infty]{} 1$
+
+\noindent
+\begin{minipage}{0.62\textwidth}
+$\underbrace{e^{i 2\pi \frac{\lfloor \ell_p / 2 \rfloor}{\ell_p}}}_{\in \operatorname{Sp}_{\C}\left(\underbrace{A^{\lfloor \ell_p / 2 \rfloor}}_{\in G}\right)} \xrightarrow[p \to +\infty]{} e^{i\pi} = -1$
+\end{minipage}
+\hfill
+\begin{minipage}{0.34\textwidth}
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \draw (0, 0) circle (1.0);
+  \draw (-1.2, 0) -- (1.2, 0);
+  \draw (0, -1.2) -- (0, 1.2);
+  \draw (0, 0) -- ({cos(35)}, {sin(35)}) node[above right=-2pt] {\tiny $e^{\frac{2i\pi}{\ell_p}}$};
+  \draw (0.35, 0) arc (0:35:0.35);
+  \node at (0.55, 0.16) {\tiny $\frac{2\pi}{\ell_p}$};
+  \filldraw ({cos(165)}, {sin(165)}) circle (1.2pt);
+\end{tikzpicture}
+\end{center}
+\end{minipage}
+
+Ce qui contredit : $\forall A \in G, \forall \mu \in \operatorname{Sp}_{\C}(A), |\mu + 1| \geq 2 - k (> 0)$
+Donc $I$ est fini et en notant $m = \bigvee_{k \in I} k$ on a bien $\boxed{\forall A \in G, A^m = I_n.}$
+
+\begin{remarkbox}
+\underline{Rem} : On peut mq $G$ est fini [Thm de Burnside].
+\end{remarkbox}
+\end{solution}
+
+\exercise{28}{}
+
+\begin{statementbox}
+28| Soit $E$ un $\R$-evn de $\dim \geq 2$ finie, $f : E \to \R$ continue $/ \forall t \in \R, f^{-1}(\{t\})$ est compact. Mq $f$ atteint son maximum ou son minimum sur $E$.
+\end{statementbox}
+
+\begin{solution}
+$f^{-1}(\{f(0)\})$ est compact, donc borné
+$\exists r > 0 / \underbrace{f^{-1}(\{f(0)\})}_{= \{x \in E / f(x) = f(0)\}} \subset \overline{B(0, r)}$
+Par contraposée : $\forall x \in E \setminus \overline{B(0, r)}, f(x) \neq f(0)$.
+\textbf{Lemme :} $E \setminus \overline{B(0, r)}$ est connexe par arcs.
+Soit $(x, y) \in E \setminus \overline{B(0, r)}$,
+On a vu que $S(0, \|x\|)$ est c.p.a. (car $\dim E \geq 2$)
+
+\noindent
+\begin{minipage}{0.62\textwidth}
+On relie $x$ à $\frac{\|x\|}{\|y\|} y$ par un chemin continu tracé sur $S(0, \|x\|)$. \\
+Puis on relie $\frac{\|x\|}{\|y\|} y$ à $y$ par un segment.
+\end{minipage}
+\hfill
+\begin{minipage}{0.34\textwidth}
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+  \draw (0, 0) circle (0.55);
+  \draw (0, 0) circle (1.05);
+  \draw (0, 0) -- ({0.55*cos(-35)}, {0.55*sin(-35)}) node[midway, below] {\tiny $r$};
+  \node[right] at (0, 0) {\tiny $0$};
+  \filldraw ({1.05*cos(165)}, {1.05*sin(165)}) circle (1pt) node[left] {\tiny $x$};
+  \coordinate (P) at ({1.05*cos(40)}, {1.05*sin(40)});
+  \coordinate (Y) at ({1.55*cos(40)}, {1.55*sin(40)});
+  \draw[dashed] (0, 0) -- (Y);
+  \filldraw (P) circle (1pt) node[below right=-2pt] {\tiny $\frac{\|x\|}{\|y\|} y$};
+  \filldraw (Y) circle (1pt) node[right] {\tiny $y$};
+\end{tikzpicture}
+\end{center}
+\end{minipage}
+
+S'il existait $(x_1, x_2) \in \big(E \setminus \overline{B(0, r)}\big)^2 / f(x_1) < f(0) < f(x_2)$
+D'après le TVI : il existerait $x \in E \setminus \overline{B(0, r)} / f(x) = f(0)$ ce qui ne se peut.
+Ou bien $\forall x \in E \setminus \overline{B(0, r)}, f(x) > f(0)$
+Comme $\dim E$ est finie, $\overline{B(0, r)}$ est compacte et $\exists x_0 \in \overline{B(0, r)} : f(x_0) = \min_{x \in \overline{B(0, r)}} f(x)$,
+en particulier $f(x_0) \leq f(0)$
+et $\forall x \in E \setminus \overline{B(0, r)} : f(x) > f(0) \geq f(x_0)$
+Ainsi $f$ atteint son minimum en $x_0$.
+De même si $\forall x \in E \setminus \overline{B(0, r)}, f(x) < f(0)$, $f$ atteint son maximum sur $E$.
+\end{solution}
+
+\exercise{36}{}
+
+\begin{statementbox}
+36| Soit $(E, \|\cdot\|)$ un $\mathbb{K}$-evn, $K$ un compact convexe $\neq \emptyset$, $T \in \mathcal{L}_c(E)$ (linéaire continue) $/ T(K) \subset K$.
+\begin{enumerate}[label=\alph*)]
+  \item Soit $a \in K$, et $\forall n \in \N : u_n = \frac{(\mathrm{id} + T + \dots + T^n)(a)}{n + 1}$ \\
+  Justifier que $u_n \in K$, évaluer $(\mathrm{id} - T)(u_n)$, en déduire que $T$ admet (au moins) un point fixe sur $K$.
+  \item Soit $U \in \mathcal{L}_c(E) / U(K) \subset K$ et $U$ et $T$ commutent. Mq $U$ et $T$ admettent un pt fixe commun $\in K$.
+  \item b) avec une suite $(U_p)_{p \in \N} \in \mathcal{L}_c(E)^\N$ qui commutent $2$ à $2 / \forall p \in \N, U_p(K) \subset K$ ?
+\end{enumerate}
+\end{statementbox}
+
+\begin{solution}
+\partanswer{a)}
+$u_0 = \mathrm{id}(a) \in K$
+Soit $n \in \N$, supposons $u_n \in K$.
+$u_{n+1} = \frac{(\mathrm{id} + T + \dots + T^n)(a)}{n + 2} + \frac{T^{n+1}(a)}{n + 2}$
+$= \underbrace{\left(1 - \frac{1}{n + 2}\right)}_{\frac{n+1}{n+2}} \times u_n + \frac{1}{n + 2} T^{n+1}(a)$
+$\in [u_n, T^{n+1}(a)] \subset K$ par convexité
+Donc par récurrence : $\forall n \in \N, u_n \in K$.
+$(\mathrm{id} - T)(u_n) = (\mathrm{id} - T) \circ \left(\frac{\mathrm{id} + \dots + T^n}{n + 1}\right)(a)$
+$= \frac{\mathrm{id} - T^{n+1}}{n + 1}(a)$
+Or $T^{n+1}(a) \in K \quad (\text{car } T(K) \subset K)$
+$K$ est compact donc borné et $\big((\mathrm{id} - T^{n+1})(a)\big)_{n \in \N}$ est bornée, donc $\lim_{n \to +\infty} \underbrace{\frac{\mathrm{id} - T^{n+1}}{n + 1}(a)}_{(\mathrm{id} - T)(u_n)} = 0$
+De plus on peut extraire $(u_{\varphi(n)})_{n \in \N}$ converge vers $x \in K$
+$T$ est continue donc $(\mathrm{id} - T)(u_{\varphi(n)}) \xrightarrow[n \to +\infty]{} \underbrace{(\mathrm{id} - T)(x)}_{= 0}$
+D'où $\boxed{T(x) = x}$
+
+\partanswer{b)}
+Soit $K' = \{x \in K / T(x) = x\}$.
+$= K \cap \operatorname{Ker}(T - \mathrm{id}_E) \quad \text{non vide d'après a)}$
+$\operatorname{Ker}(T - \mathrm{id}_E)$ est fermé car $T - \mathrm{id}_E$ est continue
+$K'$ est fermé (intersection de deux fermés) $\subset K$ compact. Donc $K'$ est compact.
+De plus $\operatorname{Ker}(T - \mathrm{id}_E)$ est convexe (s-ev), $K$ aussi, donc $K'$ est convexe.
+Soit $x \in K', T(U(x)) = U(T(x)) = U(x)$
+Donc $U(x) \in K'$ et $U$ stabilise $K'$.
+On peut appliquer le a) avec $K'$ et $U$
+On a $x' \in \underbrace{K'}_{\subset K}$ tel que $U(x') = x' = T(x')$
+
+\partanswer{c)}
+Par récurrence, $\forall p \in \N$, il existe $x_p \in K$ tel que $x_p = U_0(x_p) = \dots = U_p(x_p)$
+$\Big[\text{si } K \cap \Big(\bigcap_{i=0}^p \operatorname{Ker}(U_i - \mathrm{id}_E)\Big) \text{ est } \neq \emptyset, \text{ c'est un compact convexe } \neq \emptyset \text{ stable par } U_{p+1}\Big]$
+On peut extraire $(x_{\sigma(p)})_{p \in \N}$ qui converge vers $\ell \in K$. Soit $i \in \N$,
+$\exists p_0 \in \N / \forall p \geq p_0, \sigma(p) \geq i \quad \Big(\lim_{p \to +\infty} \sigma(p) = +\infty\Big)$
+On a : $U_i(x_{\sigma(p)}) = x_{\sigma(p)}, i$ étant fixé
+par continuité de $U_i$, $\underbrace{U_i(x_{\sigma(p)})}_{\xrightarrow[p \to +\infty]{} U_i(\ell)} \xrightarrow[p \to +\infty]{} \ell$
+et on a $U_i(\ell) = \ell$.
+\end{solution}
+
+\exercise{}{Mines}
+
+\begin{statementbox}
+(Mines) Soit $E$ un $\R$-evn de $\dim \geq 2$, $X$ finie ou dénombrable $\subset E$, mq $E \setminus X$ est cpa.
+\end{statementbox}
+
+\begin{solution}
+Soit $(x, y) \in (E \setminus X)^2$
+Soit $F$ un plan de $E$ contenant $x$ et $y$
+$\Big[\text{Si } (x, y) \text{ est libre : } F = \operatorname{Vect}(x, y) \;;\; \text{Si } (x, y) \text{ est liée : } \R x \subset F\Big]$
+possible car $\dim E \geq 2$
+
+\noindent
+\begin{minipage}{0.56\textwidth}
+Soit $u \in F \setminus \R(x - y)$, \\
+et pour $\lambda \in \R$ : \\
+$z_\lambda := \frac{x + y}{2} + \lambda u$
+\end{minipage}
+\hfill
+\begin{minipage}{0.40\textwidth}
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+  \coordinate (X) at (0, 0);
+  \coordinate (Y) at (2.8, 0);
+  \coordinate (M) at (1.4, 0);
+  \coordinate (Z) at (1.4, 1.35);
+  \draw (X) -- (Y) -- (Z) -- cycle;
+  \draw (M) -- (Z);
+  \draw[->] (M) -- (1.4, 0.5) node[right] {\tiny $u$};
+  \draw[->] (0.8, 0) -- (2.0, 0) node[midway, below] {\tiny $y - x$};
+  \filldraw (X) circle (1pt) node[below left] {\tiny $x$};
+  \filldraw (Y) circle (1pt) node[below right] {\tiny $y$};
+  \filldraw (Z) circle (1pt) node[right] {\tiny $z_\lambda$};
+  \node[above left=-1pt] at (M) {\tiny $\frac{x+y}{2}$};
+\end{tikzpicture}
+\end{center}
+\end{minipage}
+
+Soit $\left.\begin{array}{l} \gamma_\lambda : [0, 1] \to F / \\ \gamma_\lambda(0) = x, \; \gamma_\lambda\left(\frac{1}{2}\right) = z_\lambda, \; \gamma_\lambda(1) = y \\ \text{et } \gamma_\lambda \text{ affine sur } \left[0, \frac{1}{2}\right] \text{ et } \left[\frac{1}{2}, 1\right] \end{array}\right\} \text{ continue}$
+Soit $\lambda \neq \lambda'$ s'il existait $(t, t') \in ]0, 1[^2 / \gamma_\lambda(t) = \gamma_{\lambda'}(t')$
+comme $[x, z_\lambda] \cap [x, z_{\lambda'}] = \{x\}$
+car $[x, z_\lambda] \subset$ droite affine passant par $x$ de v.d. $z_\lambda - x = \frac{y - x}{2} + \lambda u$.
+$z_\lambda - x$ et $z_{\lambda'} - x$ ne sont pas colinéaires car $u \notin \operatorname{Vect}(x, y)$
+De plus $[z_\lambda, y] \cap [z_{\lambda'}, y] = \{y\}$
+$[x, z_\lambda] \cap [z_{\lambda'}, y] = \emptyset$
+Il vient $\gamma_\lambda([0, 1]) \cap \gamma_{\lambda'}([0, 1]) = \{x, y\}$
+Si $\lambda \in \R, \exists s \in X \cap \gamma_\lambda([0, 1])$
+alors $\left.\begin{array}{l} s \neq x \\ s \neq y \end{array}\right] \text{ car } \left.\begin{array}{l} x \notin X \\ y \notin X \end{array}\right]$
+On peut définir $\begin{array}{l} f : \R \to X \\ \lambda \mapsto s_\lambda / s_\lambda \in \gamma_\lambda([0, 1]) \end{array}$
+Ce qui précède mq si $\lambda \neq \lambda'$, $s_\lambda \neq s_{\lambda'}$, $f$ est injective de $\R \to X$ ce qui ne se peut.
+$\exists \lambda \in \R / X \cap \gamma_\lambda([0, 1]) = \emptyset$ et $\gamma_\lambda([0, 1]) \subset E \setminus X$.
+Donc $E \setminus X$ est cpa.
+\end{solution}
+
+\exercise{31}{Mines}
+
+\begin{statementbox}
+Mardi 1\textsuperscript{er} Décembre 2026
+
+31| (Mines) Soit $\Gamma = \left\{\left(x, \sin \frac{1}{x}\right) \;\middle|\; x > 0\right\}$
+\begin{enumerate}[label=\alph*)]
+  \item Déterminer $\overline{\Gamma}$
+  \item Montrer que $\Gamma$ est cpa, mais pas $\overline{\Gamma}$ ; quelles sont les composantes c.p.a de $\overline{\Gamma}$ ?
+\end{enumerate}
+\end{statementbox}
+
+\begin{solution}
+\partanswer{a)}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.0]
+  \draw[->] (-0.4, 0) -- (2.8, 0);
+  \draw[->] (0, -1.3) -- (0, 1.3);
+  \draw[very thick] (0, -1) -- (0, 1);
+  \node[left] at (0, 1) {\tiny $1$};
+  \node[left] at (0, -1) {\tiny $-1$};
+  \node[left] at (-0.1, 0.25) {\tiny $\Gamma' = \{(0, y) / y \in [-1, 1]\}$};
+  \draw[domain=0.055:2.5, samples=300, smooth, variable=\x] plot ({\x}, {sin(deg(1/\x))});
+  \node[above] at (2.4, 0.5) {\tiny $\Gamma$};
+  \node[above right=-2pt] at ({1/pi}, 0) {\tiny $\frac{1}{\pi}$};
+  \node[above right=-2pt] at ({1/(2*pi)}, 0) {\tiny $\frac{1}{2\pi}$};
+\end{tikzpicture}
+\end{center}
+
+Soit $(x, y) \in \overline{\Gamma}, \exists (x_n, y_n)_{n \in \N} \in \Gamma^\N / \lim_{n \to +\infty} (x_n, y_n) = (x, y) \quad \begin{cases} x_n > 0 \\ y_n = \sin \frac{1}{x_n} \end{cases}$
+Nécessairement, $x \geq 0$ et $y \in [-1, 1]$
+De plus, si $x > 0 : \left.\begin{array}{l} \lim_{n \to +\infty} x_n = x > 0 \\ \lim_{n \to +\infty} y_n = y = \sin \frac{1}{x} \end{array}\right] \text{ donc } (x, y) \in \Gamma$
+$\phantom{\text{De plus, }}$ si $x = 0 : y \in [-1, 1], (x, y) = (0, y) \in \Gamma'$
+Ainsi, $\overline{\Gamma} \subset \Gamma \cup \Gamma'$
+Réciproquement, si $(x, y) \in \Gamma$, alors $(x, y) \in \overline{\Gamma}$
+soit $y \in [-1, 1]$, soit $\theta = \arcsin y$
+soit pour $k \in \N : x_k = \frac{1}{\theta + 2k\pi}$
+$\underbrace{\left(x_k, \sin \frac{1}{x_k}\right)}_{\in \Gamma} \xrightarrow[k \to +\infty]{} (0, y)$
+Donc $\Gamma' \subset \overline{\Gamma}$ et finalement :
+\[ \boxed{\overline{\Gamma} = \Gamma' \cup \Gamma} \]
+
+\partanswer{b)}
+Soit $\left.\begin{array}{l} \gamma : \R_+^* \to \R^2 \\ x \mapsto \left(x, \sin \frac{1}{x}\right) \end{array}\right]$ continue
+et $\Gamma = \gamma(\underbrace{\R_+^*}_{\text{intervalle c.p.a}})$, d'après le TVI :
+\[ \boxed{\Gamma \text{ est c.p.a}} \]
+De plus, $\Gamma'$ est un segment donc c.p.a.
+Soit $(0, y_0) \in \Gamma'$ ; $\left(x_1, \sin \frac{1}{x_1}\right) \in \Gamma$.
+Supposons $\exists \gamma : [0, 1] \to \overline{\Gamma}$ continue tq $\begin{array}{l} \gamma(0) = (0, y_0) \\ \gamma(1) = \left(x_1, \sin \frac{1}{x_1}\right) \end{array}$
+$\phantom{\text{Supposons } \exists \gamma : [0, 1] \to \overline{\Gamma} \text{ continue tq }} t \mapsto (x(t), y(t))$
+Soit $t_0 = \sup \{t \in [0, 1] / x(t) = 0\}$
+Par continuité de $\gamma$, (donc de $t \mapsto x(t)$) :
+$x(t_0) = 0$, donc $t_0 < 1$
+Par définition de $t_0$ : $\forall t \in ]t_0, 1] \quad \left.\begin{array}{l} x(t) > 0 \\ y(t) = \sin \frac{1}{x(t)} \end{array}\right]$
+Soit $k \in \N^*$
+soit $x_k = \frac{1}{(4k - 1)\frac{\pi}{2}}$
+et soit $x'_k = \frac{1}{(4k + 1)\frac{\pi}{2}}$
+Alors, $\sin\left(\frac{1}{x_k}\right) = -1$ et $\sin\left(\frac{1}{x'_k}\right) = 1$
+Or, par continuité de $\gamma$ en $t_0$ :
+$\exists \alpha_0 > 0 \setminus \forall t \in [t_0, t_0 + \alpha_0] \quad |y(t) - \underbrace{y_0}_{y(t_0)}| \leq \frac{1}{4}$
+Alors $\forall (t, t') \in [t_0, t_0 + \alpha_0]^2, |y(t) - y(t')| \leq \frac{1}{2}$
+Pour $k$ suffisamment grand, par continuité de $t \mapsto x(t)$ et d'après le TVI :
+$\left.\begin{array}{l} \exists t_k \in ]t_0, t_0 + \alpha_0] / x(t_k) = x_k \\ \exists t'_k \in ]t_0, t_0 + \alpha_0] / x(t'_k) = x'_k \end{array}\right]$ Or $|y(t_k) - y(t'_k)| = 2$ c'est impossible.
+(car $x(t_0 + \alpha_0) > 0$ et $x(t_0) = 0$)
+$\boxed{\text{Donc } \overline{\Gamma} \text{ n'est pas c.p.a}}$ et les composantes CPA de $\overline{\Gamma}$ sont $\Gamma$ et $\Gamma'$
+
+\begin{remarkbox}
+\underline{Rem} : (HP) Soit $f : \overline{\Gamma} \to \{0, 1\}$ continue ;
+comme $\Gamma$ est c.p.a donc connexe
+$f|_{\Gamma}$ est constante.
+Or, $\Gamma$ étant dense dans $\overline{\Gamma}$, $f$ est constante.
+Donc $\overline{\Gamma}$ est connexe mais pas c.p.a.
+\end{remarkbox}
+\end{solution}
+
+\exercise{}{Ulm}
+
+\begin{statementbox}
+(Ulm) Soit $d \in \N^*$, $\mathcal{P} = \{P \in \R[X] \text{ unitaires de degré } d\}$
+$= \left\{\sum_{i=0}^{d-1} a_i X^i + X^d, (a_0, \dots, a_{d-1}) \in \R^d\right\}$
+Soit $A = \{(P, x) \in \mathcal{P} \times \R / P(x) = 0, P'(x) \neq 0\}$.
+Déterminer les composantes c.p.a de $A$.
+\end{statementbox}
+
+\begin{solution}
+Soit $(P, x) \in \mathcal{P} \times \R$,
+$(P, x) \in A$ ssi $x$ est racine simple de $P$
+$\phantom{(P, x) \in A}$ ssi $\exists Q \in \R_{d-1}[X]$ unitaire tel que $P = (X - x)Q$ et $Q(x) \neq 0$
+$\big[\text{Alors } P' = (X - x)Q' + Q \text{ et } P'(x) = Q(x)\big]$
+Soit $((P_0, x_0), (P_1, x_1)) \in A^2$.
+S'il existe $\left.\begin{array}{l} \gamma : [0, 1] \to A \\ t \mapsto (P_t, x(t)) \end{array}\right\}$ continue / $\begin{array}{l} \gamma(0) = (P_0, x_0) \\ \gamma(1) = (P_1, x_1) \end{array}$
+avec $P_t = \sum_{i=0}^{d-1} a_i(t) X^i + X^d$ et $P_t(x(t)) = 0$
+$\phantom{\text{avec } P_t = \sum_{i=0}^{d-1} a_i(t) X^i + X^d \text{ et }} P'_t(x(t)) \neq 0$
+$\varphi : t \mapsto P'_t(x(t)) = \sum_{i=1}^{d-1} i \, a_i(t) \, x(t)^{i-1} + d \, x(t)^{d-1}$
+est continue par composition et ne s'annule pas sur $[0, 1]$.
+Donc $[0, 1]$ étant c.p.a, $\varphi([0, 1])$ l'est $\subset \R^*$
+et $\varphi$ est de signe constant sur $[0, 1]$.
+donc $P'_0(x_0) \times P'_1(x_1) > 0$
+
+Réciproquement, soit $((P_0, x_0), (P_1, x_1)) \in A^2 / P'_0(x_0) \times P'_1(x_1) > 0$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \draw[->] (-0.3, 0) -- (3.8, 0);
+  \draw[->] (0, -0.5) -- (0, 1.6);
+  \draw[smooth] plot coordinates {(0.4, -0.35) (0.8, 0) (1.1, 1.2)} node[above] {\footnotesize $P_0$};
+  \node[below right=-2pt] at (0.8, 0) {\footnotesize $x_0$};
+  \draw[smooth] plot coordinates {(2.2, -0.35) (2.6, 0) (2.9, 1.2)} node[above left=-1pt] {\footnotesize $P_2$};
+  \draw[smooth] plot coordinates {(2.0, -0.25) (2.6, 0) (3.2, 1.1)} node[above right=-1pt] {\footnotesize $P_1$};
+  \node[below right=-2pt] at (2.6, 0) {\footnotesize $x_1$};
+\end{tikzpicture}
+\end{center}
+
+Posons $P_2(X) = P_0(X + x_0 - x_1)$.
+$P_2(x_1) = P_0(x_0) = 0$.
+$P'_2(x_1) = P'_0(x_0) \neq 0$.
+Soit $\gamma_1 : [0, 1] \to \mathcal{P} \times \R$ continue
+$\phantom{\text{Soit }} t \mapsto \gamma_1(t) = (P_t, x(t)) = (P_0(X + t(x_0 - x_1)), x_0 + t(x_1 - x_0))$
+$\gamma_1(0) = (P_0, x_0)$
+$\gamma_1(1) = (P_2, x_1)$
+Soit $t \in [0, 1]$
+$P_t(x(t)) = P_0(x_0) = 0$
+$P'_t(x(t)) = P'_0(x_0) \neq 0$
+donc $\gamma_1(t) \in A$.
+Soit $\gamma_2 : [0, 1] \to \mathcal{P} \times \R$ continue
+$\phantom{\text{Soit }} t \mapsto (Q_t, x_1) = (t P_1 + (1 - t) P_2, x_1)$
+$\gamma_2(0) = (P_2, x_1)$
+$\gamma_2(1) = (P_1, x_1)$
+Pour $t \in [0, 1], Q_t(x_1) = t P_1(x_1) + (1 - t) P_2(x_1) = 0$
+$Q'_t(x_1) = t P'_1(x_1) + (1 - t) P'_2(x_1) \in \underbrace{[P'_1(x_1), P'_2(x_1)]}_{\subset \R_+^* \text{ ou } \R_-^*}$
+Donc $Q'_t(x_1) \neq 0$
+et $\gamma_2(t) \in A$.
+Ainsi, $A$ admet deux composantes c.p.a en fonction du signe de $P'(x)$.
+\end{solution}
+
+\exercise{}{Centrale, X}
+
+\begin{statementbox}
+(Centrale, X)
+\begin{enumerate}[label=\arabic*)]
+  \item Soit $M = \begin{pmatrix} m_{1,1} & \dots & m_{1,n} \\ & \ddots & \vdots \\ 0 & & m_{n,n} \end{pmatrix} \in \mathcal{M}_n(\C)$ triangulaire supérieure \\
+  soit pour $k \in \N^*$ $D_k = \begin{pmatrix} \frac{1}{k} & & 0 \\ & \frac{1}{k^2} & \\ & & \ddots \\ 0 & & \frac{1}{k^n} \end{pmatrix}$ \\
+  évaluer $\lim_{k \to +\infty} D_k^{-1} M D_k$
+  \item Mq $\left.\begin{array}{l} \mathcal{M}_n(\C) \to \C[X] \\ M \mapsto \chi_M \end{array}\right\}$ est continue
+  \item Soit $A \in \mathcal{M}_n(\C)$, on définit $\mathcal{S}_A = \{P^{-1} A P / P \in GL_n(\C)\}$ \\
+  Mq $A$ est diagonalisable (sur $\C$) ssi $\mathcal{S}_A$ est fermée
+  \item Mq $A$ est nilpotente ssi $0 \in \overline{\mathcal{S}_A}$.
+\end{enumerate}
+\end{statementbox}
+
+\begin{solution}
+\partanswer{1)}
+Soit $k \in \N^*$
+$D_k^{-1} M D_k = \big(\underbrace{m_{i,j} k^i k^{-j}}_{\substack{= 0 \text{ si } i > j \\ \xrightarrow[k \to +\infty]{} 0 \text{ si } i < j}}\big)_{1 \leq i, j \leq n} \xrightarrow[k \to +\infty]{} \begin{pmatrix} m_{1,1} & & 0 \\ & \ddots & \\ 0 & & m_{n,n} \end{pmatrix}$
+
+\partanswer{2)}
+Soit $A \in \mathcal{M}_n(\C)$, $\chi_A(X) = \alpha_0(A) + \alpha_1(A) X + \dots + \alpha_{n-1}(A) X^{n-1} + X^n$
+$= \det(X I_n - A)$
+Et $\forall i \in \llbracket 0, n - 1 \rrbracket$, $\alpha_i(A)$ est un polynôme en les coefficients de $A$ donc $A \mapsto \chi_A$ est continue.
+
+\partanswer{3)}
+Supposons $A$ diagonalisable sur $\C$.
+Soit $(A_k)_{k \in \N} \in \mathcal{S}_A^\N / \lim_{k \to +\infty} A_k = M \in \mathcal{M}_n(\C)$.
+Écrivons $\chi_A = (X - \lambda_1)^{m_1} \cdots (X - \lambda_r)^{m_r}$ avec $(\lambda_1, \dots, \lambda_r) \in \C^r$ $2$ à $2$ distincts
+Comme $A$ est diagonalisable,
+$\pi_A = (X - \lambda_1) \cdots (X - \lambda_r)$
+$A$ est semblable à $A' = \begin{pmatrix} \underbrace{\lambda_1 \ddots \lambda_1}_{m_1} & & 0 \\ & \ddots & \\ 0 & & \underbrace{\lambda_r \ddots \lambda_r}_{m_r} \end{pmatrix} \in \mathcal{S}_A$
+On a $\forall k \in \N^*$ $\left.\begin{array}{l} \chi_{A_k} = \chi_A \\ \phantom{\chi_{A_k}} \xrightarrow[k \to +\infty]{} \chi_M \end{array}\right] \text{ d'après 2)}$
+De plus, $\forall k \in \N^*$, $\pi_A(A_k) = 0$ et $\pi_A$ étant fixé lorsque $k \to +\infty$, $\pi_A(M) = 0$
+$[\text{car } B \mapsto \pi_A(B) \text{ est continue car polynomial en les coefficients de } B]$.
+$M$ admet un polynôme annulateur scindé à racines simples sur $\C$ donc est diagonalisable sur $\C$ et $\chi_M = \chi_A$
+$M$ est semblable à $A'$ donc à $A$.
+$M \in \mathcal{S}_A$ qui donc est fermé.
+Supposons que $\mathcal{S}_A$ est fermé, comme $A \in \mathcal{M}_n(\C)$,
+$A$ est semblable sur $\C$ à $M = \begin{pmatrix} m_{1,1} & \dots & m_{1,n} \\ & \ddots & \vdots \\ 0 & & m_{n,n} \end{pmatrix} \in \mathcal{S}_A$
+D'après le 1), $\forall k \in \N^*$, $D_k^{-1} M D_k \in \mathcal{S}_A$
+et $\lim_{k \to +\infty} D_k^{-1} M D_k = \begin{pmatrix} m_{1,1} & & 0 \\ & \ddots & \\ 0 & & m_{n,n} \end{pmatrix} \in \mathcal{S}_A$ supposée fermée
+Donc $A$ est semblable à une matrice diagonale donc est diagonalisable.
+
+\partanswer{4)}
+Si $0 \in \overline{\mathcal{S}_A}$, $\exists (A_k)_{k \in \N} \in \mathcal{S}_A^\N / \lim_{k \to +\infty} A_k = 0$
+Or, $\forall k \in \N$, $\chi_{A_k} = \chi_A \xrightarrow[k \to +\infty]{} \chi_0 = X^n$ d'après 2)
+D'après le T.C.H, $\chi_A(A) = 0$ donc $A^n = 0$ et $A$ est nilpotente.
+Réciproquement, si $A$ est nilpotente, $\operatorname{Sp}_{\C} A = \{0\}$
+$A$ est semblable à $M = \begin{pmatrix} 0 & m_{1,2} & \dots & m_{1,n} \\ & \ddots & \ddots & \vdots \\ & & \ddots & m_{n-1,n} \\ 0 & & & 0 \end{pmatrix} \in \mathcal{S}_A$
+et $\underbrace{D_k^{-1} M D_k}_{\in \mathcal{S}_A} \xrightarrow[k \to +\infty]{} 0$ donc $0 \in \overline{\mathcal{S}_A}$
+
+\begin{remarkbox}
+\underline{Rem} : Soit $A \in \mathcal{M}_n(\R)$, notons :
+$\mathcal{S}_{A, \R} = \{P^{-1} A P, P \in GL_n(\R)\} \subset \mathcal{M}_n(\R)$
+$\mathcal{S}_{A, \C} = \{P^{-1} A P, P \in GL_n(\C)\} \subset \mathcal{M}_n(\C)$
+Nous avons vu que $\mathcal{S}_{A, \R} = \mathcal{S}_{A, \C} \cap \mathcal{M}_n(\R)$
+Si $A$ est diagonalisable sur $\C$ :
+$\mathcal{S}_{A, \C}$ est fermée (dans $\mathcal{M}_n(\C)$) donc $\mathcal{S}_{A, \R}$ est fermée (dans $\mathcal{M}_n(\R)$)
+A-t-on la réciproque ???
+\end{remarkbox}
+\end{solution}
+
+\exercise{}{Mines}
+
+\begin{statementbox}
+(Mines) Soit $A = (a_{i,j})_{1 \leq i, j \leq n} \in \mathcal{M}_n(\R)$ on dit que $A$ est \underline{stochastique} ssi $\forall (i, j) \in \llbracket 1, n \rrbracket^2$ $a_{i,j} \geq 0$ et $\forall j \in \llbracket 1, n \rrbracket, \sum_{i=1}^n a_{i,j} = 1$
+Je note $ST_n$ l'ensemble de ces matrices.
+\begin{enumerate}[label=\arabic*)]
+  \item Mq $A = (a_{i,j})_{1 \leq i, j \leq n} \in \mathcal{M}_n(\R)$ est stochastique \\
+  ssi $\forall (i, j) \in \llbracket 1, n \rrbracket^2, a_{i,j} \geq 0$ et $A^T \begin{pmatrix} 1 \\ \vdots \\ 1 \end{pmatrix} = \begin{pmatrix} 1 \\ \vdots \\ 1 \end{pmatrix}$
+  \item Mq $ST_n$ compact, convexe stable par produit.
+  \item Soit $A \in ST_n$, mq $1 = \max_{\lambda \in \operatorname{Sp}_{\C} A} |\lambda|$ $\big[\underbrace{\rho(A)}_{\text{"rayon spectral" de } A}\big]$
+  \item Soit $A \in ST_n / \forall (i, j) \in \llbracket 1, n \rrbracket^2, a_{i,j} > 0$, \\
+  mq $1$ est la seule valeur propre de module $1$ de $A$, \\
+  et que $\dim \operatorname{Ker}(A - I_n) = 1$ $[\text{raisonner avec } A^T]$
+\end{enumerate}
+\end{statementbox}
+
+\begin{solution}
+\partanswer{1)}
+Si $A \in ST_n$,
+$A^T = (a_{j,i})_{1 \leq i, j \leq n}$ et $A^T \begin{pmatrix} 1 \\ \vdots \\ 1 \end{pmatrix} = \begin{pmatrix} \sum_{i=1}^n a_{i,1} = 1 \\ \vdots \\ \sum_{i=1}^n a_{i,n} = 1 \end{pmatrix}$
+Et réciproquement.
+
+\partanswer{2)}
+Soit $(A^{(k)} = (a_{i,j}^{(k)})_{1 \leq i, j \leq n})_{k \in \N} \in ST_n^\N / \lim_{k \to +\infty} A^{(k)} = A = (a_{i,j})_{1 \leq i, j \leq n} \in \mathcal{M}_n(\R)$
+$\forall (i, j) \in \llbracket 1, n \rrbracket^2, a_{i,j} = \lim_{k \to +\infty} a_{i,j}^{(k)} \in \R^+$
+$\forall j \in \llbracket 1, n \rrbracket, \forall k \in \N, \sum_{i=1}^n a_{i,j}^{(k)} = 1$ lorsque $k \to +\infty$ : $\sum_{i=1}^n a_{i,j} = 1$
+donc $A \in ST_n$ et $ST_n$ est fermé
+De plus, si $A \in ST_n$, $\|A\|_\infty \leq 1$ $A$ est fermé borné en dim finie donc compact.
+Soit $A = (A_{i,j})_{1 \leq i, j \leq n}$ et $B = (B_{i,j})_{1 \leq i, j \leq n} \in (ST_n)^2$
+et $t \in [0, 1]$.
+$\forall (i, j) \in \llbracket 1, n \rrbracket^2, t a_{i,j} + (1 - t) b_{i,j} \geq 0$
+et $(t A + (1 - t) B)^T \begin{pmatrix} 1 \\ \vdots \\ 1 \end{pmatrix} = t A^T \begin{pmatrix} 1 \\ \vdots \\ 1 \end{pmatrix} + (1 - t) B^T \begin{pmatrix} 1 \\ \vdots \\ 1 \end{pmatrix} = \begin{pmatrix} 1 \\ \vdots \\ 1 \end{pmatrix}$
+donc $ST_n$ est convexe.
+Soit $(A, B) \in (ST_n)^2$ $(A \cdot B)_{i,j} = \sum_{k=1}^n \underbrace{a_{i,k}}_{\geq 0} \underbrace{b_{k,j}}_{\geq 0} \geq 0$
+et $(AB)^T \begin{pmatrix} 1 \\ \vdots \\ 1 \end{pmatrix} = B^T A^T \begin{pmatrix} 1 \\ \vdots \\ 1 \end{pmatrix} = B^T \begin{pmatrix} 1 \\ \vdots \\ 1 \end{pmatrix} = \begin{pmatrix} 1 \\ \vdots \\ 1 \end{pmatrix}$ donc $AB \in ST_n$
+
+\partanswer{3)}
+D'après 1), si $A \in ST_n$, $1 \in \operatorname{Sp}_{\C}(A^T) = \operatorname{Sp}_{\C} A$
+Soit $\left.\begin{array}{l} \lambda \in \operatorname{Sp}_{\C}(A) \\ \phantom{\lambda} = \operatorname{Sp}_{\C}(A^T) \end{array}\right]$ et $X \in \mathcal{M}_{n,1}(\C) \setminus \{0\} / A^T X = \lambda X$
+on a $\forall i \in \llbracket 1, n \rrbracket$ $\lambda x_i = \sum_{j=1}^n a_{j,i} x_j$
+soit $i_0 \in \llbracket 1, n \rrbracket / |x_{i_0}| = \|X\|_\infty > 0$
+Il vient : $|\lambda| \|X\|_\infty = \left|\sum_{j=1}^n a_{j,i_0} x_j\right| \leq \sum_{j=1}^n a_{j,i_0} |x_j| \leq \underbrace{\left(\sum_{j=1}^n a_{j,i_0}\right)}_{1} \times \underbrace{\|X\|_\infty}_{> 0}$
+Ainsi $|\lambda| \leq 1$
+
+\partanswer{4)}
+Soit $\lambda \in \operatorname{Sp}_{\C} A = \operatorname{Sp}_{\C} A^T / |\lambda| = 1$
+soit comme au 3), $X = \begin{pmatrix} x_1 \\ \vdots \\ x_n \end{pmatrix} \in \mathcal{M}_{n,1}(\C) \setminus \{0\} / A^T X = \lambda X$
+On a $\forall i \in \llbracket 1, n \rrbracket$, $\lambda x_i = \sum_{j=1}^n a_{j,i} x_j$
+pour $i_0 \in \llbracket 1, n \rrbracket / |x_{i_0}| = \|X\|_\infty$
+$\underbrace{|\lambda|}_{1} \|X\|_\infty = \left|\sum_{j=1}^n a_{j,i_0} x_j\right| \leq \sum_{j=1}^n a_{j,i_0} |x_j| \leq \underbrace{\left(\sum_{j=1}^n a_{j,i_0}\right)}_{1} \|X\|_\infty$
+Donc on a égalité partout.
+\textbf{Lemme :} Soit $(z_1, \dots, z_n) \in \C^n$ :
+$|z_1 + \dots + z_n| = |z_1| + \dots + |z_n|$
+ssi $\exists \theta \in \R \setminus \forall j \in \llbracket 1, n \rrbracket$ $z_j = |z_j| e^{i\theta}$
+\textbf{Dém :} Par récurrence
+Pour $n = 1$, c'est vrai
+\underline{$n = 2$} soit $(z_1, z_2) \in \C^2 / |z_1 + z_2| = |z_1| + |z_2|$
+alors $|z_1 + z_2|^2 = |z_1|^2 + |z_2|^2 + 2 \underbrace{|z_1| |z_2|}_{|\overline{z_1} z_2|}$
+$\phantom{\text{alors } |z_1 + z_2|^2} = (z_1 + z_2)(\overline{z_1} + \overline{z_2})$
+$\phantom{\text{alors } |z_1 + z_2|^2} = |z_1|^2 + |z_2|^2 + 2 \operatorname{Re}(\overline{z_1} z_2)$
+D'où, $|\overline{z_1} z_2| = \operatorname{Re}(\overline{z_1} z_2)$.
+et $\overline{z_1} z_2 \in \R_+$ : si $z_1 = 0$ on a égalité
+$\phantom{\text{et } \overline{z_1} z_2 \in \R_+ : }$ si $z_1 \neq 0, \exists \alpha \in \R^+ / z_2 = \alpha z_1$
+Si c'est vrai au rang $n$ et si $|z_1 + \dots + z_{n+1}| = |z_1| + \dots + |z_{n+1}|$,
+Alors $|(z_1 + \dots + z_n) + z_{n+1}| \leq |z_1 + \dots + z_n| + |z_{n+1}| \leq |z_1| + \dots + |z_n| + |z_{n+1}|$
+donc $|z_1 + \dots + z_n| = |z_1| + \dots + |z_n|$
+et $|z_1 + \dots + z_{n+1}| = |z_1 + \dots + z_n| + |z_{n+1}|$
+d'où d'après le cas $n = 2$, $\exists \theta \in \R \setminus \forall j \in \llbracket 1, n + 1 \rrbracket$, $z_j = |z_j| e^{i\theta}$
+
+\underline{Ici}, $\left|\sum_{j=1}^n a_{j,i_0} x_j\right| = \sum_{j=1}^n a_{j,i_0} |x_j|$
+donc $\exists \theta \in \R / \forall j \in \llbracket 1, n \rrbracket$, $x_j = |x_j| e^{i\theta}$ (car $a_{j,i_0} > 0$)
+et $\sum_{j=1}^n \underbrace{a_{j,i_0}}_{> 0} |x_j| = \sum_{j=1}^n \underbrace{a_{j,i_0}}_{> 0} \underbrace{\|X\|_\infty}_{> 0}$
+Nécessairement, $|x_j| = \|X\|_\infty$
+donc $X = \|X\|_\infty e^{i\theta} \begin{pmatrix} 1 \\ \vdots \\ 1 \end{pmatrix}$
+et $A^T X = X = \lambda X$ donc $\boxed{\lambda = 1}$
+Ce qui précède mq $\operatorname{Ker}(A^T - I_n) = \C \begin{pmatrix} 1 \\ \vdots \\ 1 \end{pmatrix}$ de dim $1$.
+
+\begin{remarkbox}
+\underline{Rem} : Soit $P_{(1, 2)} = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \in ST_2$
+$\chi_{P_{(1, 2)}} = X^2 - 1 = (X - 1)(X + 1)$
+$1$ n'est pas la seule valeur propre de module $1$.
+\end{remarkbox}
+
+\begin{remarkbox}
+\underline{Rem} : Soit $A \in ST_n$, d'après 2) :
+$\forall k \in \N$, $A^k \in ST_n$ borné, donc $(A^k)_{k \in \N}$ est bornée.
+D'après un exercice classique, $\R^n = \operatorname{Ker}(A - I_n) \oplus \operatorname{Im}(A - I_n)$
+et $\left(\frac{I_n + A + \dots + A^p}{p + 1}\right)_{p \in \N}$ \tikz[baseline=(char.base)]{\node[shape=circle,draw,inner sep=1.2pt] (char) {cv};} vers le projecteur sur $\operatorname{Ker}(A - I_n) // \text{ à } \operatorname{Im}(A - I_n)$.
+De plus, soit $X_0 = \begin{pmatrix} x_1^{(0)} \\ \vdots \\ x_n^{(0)} \end{pmatrix} \in \R_+^n / \sum_{i=1}^n x_i^{(0)} = 1$
+Soit $M \in ST_n : \sum_{i=1}^n \left(\sum_{j=1}^n \underbrace{m_{i,j} x_j^{(0)}}_{\geq 0}\right) = \sum_{j=1}^n \left(\sum_{i=1}^n m_{i,j}\right) x_j^{(0)} = 1$
+Comme $\forall p \in \N$ $\frac{I_n + A + \dots + A^p}{p + 1} \in ST_n$ d'après 2)
+$\frac{I_n + A + \dots + A^p}{p + 1}$ a ses coordonnées $\geq 0$ de somme $1$ donc aussi la limite qui est un vecteur propre de $A$ associé à la vp $1$.
+Si de plus $\forall (i, j) \in \llbracket 1, n \rrbracket^2$, $a_{i,j} > 0$,
+On peut trigonaliser $A$ sur $\C$ "par blocs"
+$A$ est semblable à
+\[
+\left(\begin{array}{c|ccc}
+  \begin{array}{|cc|} \hline 1 & N_0 \\ 0 & 1 \\ \hline \end{array} & & 0 & \\ \hline
+  & \begin{array}{|cc|} \hline \lambda_1 & N_1 \\ 0 & \lambda_1 \\ \hline \end{array} & & \\
+  0 & & \ddots & \\
+  & & & \begin{array}{|cc|} \hline \lambda_r & N_r \\ 0 & \lambda_r \\ \hline \end{array}
+\end{array}\right) = A' = D + N
+\]
+avec $|\lambda_j| < 1 \; \forall j \in \llbracket 1, r \rrbracket$.
+$((A')^k)_{k \in \N}$ est bornée implique que $N_0 = 0$
+on obtient $\lim_{k \to +\infty} (A')^k = \begin{pmatrix} 1 & 0 & \dots & 0 \\ 0 & & & \\ \vdots & & 0 & \\ 0 & & & \end{pmatrix}$
+et $(A^k)_{k \in \N}$ cv vers le projecteur sur $\operatorname{Ker}(A - I_n) // \text{ à } \operatorname{Im}(A - I_n)$
+$[\text{Théorème de Perron-Frobenius}]$.
+\end{remarkbox}
+\end{solution}
