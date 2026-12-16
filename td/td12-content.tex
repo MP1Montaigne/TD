@@ -1,0 +1,372 @@
+% Transcription littérale du TD 12.
+% Les abréviations et l'ordre des raisonnements de la copie sont conservés.
+
+\exercise{2}{Polynômes de Lagrange}
+
+\begin{statementbox}
+07/12
+
+2| [Polynômes de Lagrange] Soit, pour $n \in \N$, $L_n(X) = \frac{1}{2^n n!} \big[(X^2 - 1)^n\big]^{(n)}$
+\begin{enumerate}[label=\alph*)]
+  \item Évaluer $\deg(L_n)$ et $\operatorname{dom}(L_n)$
+  \item Soit $P \in \R[X]$, évaluer $\int_{-1}^1 P(x) L_n(x) \, dx$ en fonction de $\int_{-1}^1 P^{(n)}(x) (1 - x^2)^n \, dx$ \\
+  En déduire que $(L_n)_{n \in \N}$ est orthogonale pour le produit scalaire $\left.\begin{array}{l} (\cdot \mid \cdot) : \R[X]^2 \to \R \\ (P, Q) \mapsto \int_{-1}^1 P(t) Q(t) \, dt \end{array}\right.$ \\
+  et calculer $\|L_n\|_2^2$
+  \item Mq $\forall n \in \N$, $L_n$ possède $n$ racines simples $\in ]-1, 1[$
+  \item \textquotedbl \quad $L_n = \frac{1}{2^n} \sum_{k=0}^n \binom{n}{k}^2 (X + 1)^{n-k} (X - 1)^k$
+  \item Mq $\forall n \geq 2$, $L_n = \frac{2n - 1}{n} X L_{n-1} - \frac{n - 1}{n} L_{n-2}$
+\end{enumerate}
+\end{statementbox}
+
+\begin{solution}
+\partanswer{a)}
+$\deg (X^2 - 1)^n = 2n$, donc $\deg(L_n) = n$ \\
+$\operatorname{dom} (X^2 - 1)^n = 1$, donc $\operatorname{dom}(L_n) = \frac{(2n)!}{n!} \times \frac{1}{2^n n!} = \binom{2n}{n} \cdot \frac{1}{2^n}$
+
+\partanswer{b)}
+Par IPP, $\int_{-1}^1 P(x) L_n(x) \, dx = \left[\frac{\big((x^2 - 1)^n\big)^{(n-1)}}{2^n n!} \cdot P(x)\right]_{-1}^1 - \int_{-1}^1 \frac{\big((x^2 - 1)^n\big)^{(n-1)}}{2^n n!} \cdot P'(x) \, dx$ \\
+Or $-1$ et $1$ sont racines d'ordre $n$. Donc pour tout $k \in \llbracket 0, n - 1 \rrbracket$ \\
+$\big((X^2 - 1)^n\big)^{(k)}$ s'annule en $-1$ et $1$ \\
+d'où $(P \mid L_n) = -\int_{-1}^1 \frac{\big((x^2 - 1)^n\big)^{(n-1)}}{2^n n!} \cdot P'(x) \, dx$ \\
+après $n$ IPP successives \\
+$(P \mid L_n) = (-1)^n \int_{-1}^1 \frac{(x^2 - 1)^n}{2^n n!} \cdot P^{(n)}(x) \, dx = \frac{1}{2^n n!} \int_{-1}^1 (1 - x^2)^n \cdot P^{(n)}(x) \, dx$ \\
+Soit $m < n \in \N^2$, comme $\deg(L_m) = m$, alors $L_m^{(n)} = 0$ \\
+d'où $(L_m \mid L_n) = 0$, donc la famille $(L_n)_{n \in \N}$ est orthogonale pour le produit scalaire \\
+De plus $(L_n \mid L_n) = \frac{1}{2^n n!} \cdot \int_{-1}^1 (1 - x^2)^n \cdot \underbrace{L_n^{(n)}(x)}_{\operatorname{dom}(L_n) \cdot n!} \, dx = \frac{(2n)!}{2^{2n} (n!)^2} \cdot \int_{-1}^1 (1 - x^2)^n \, dx$ \\
+En posant $x = \cos\theta$, $dx = -\sin\theta \, d\theta$ \\
+$\int_{-1}^1 (1 - x^2)^n \, dx = \int_\pi^0 (1 - \cos^2\theta)^n \cdot (-\sin\theta) \, d\theta = \int_0^\pi \sin^{2n+1}(\theta) \, d\theta = 2 \int_0^{\frac{\pi}{2}} \sin^{2n+1}\theta \, d\theta$ \\
+$[\text{car } \sin(\pi - \theta) = \sin\theta]$ \\
+Soit $I_n = \int_0^{\frac{\pi}{2}} \sin^n\theta \, d\theta$, on a $I_{n+2} = \frac{n+1}{n+2} I_n$, $I_1 = \int_0^{\frac{\pi}{2}} \sin\theta \, d\theta = [-\cos\theta]_0^{\frac{\pi}{2}} = 1$ \\
+Donc $I_{2n+1} = \frac{2n (2n - 2) \cdots 2}{(2n + 1)(2n - 1) \cdots 1} \cdot I_1 = \frac{2^{2n} (n!)^2}{(2n + 1)!}$ \\
+Finalement $\|L_n\|_2^2 = \frac{2}{2n + 1}$
+
+\partanswer{c)}
+Soit $\left.\begin{array}{l} f : [-1, 1] \to \R \\ t \mapsto (t^2 - 1)^n \end{array}\right\} \mathcal{C}^\infty$ s'annule en $-1$ et $1$. \\
+D'après le théorème de Rolle $\exists c \in ]-1, 1[ / f'(c) = 0$ et $f'(1) = f'(-1) = 0$ car $-1$ et $1$ sont racines d'ordre $n$ de $(X^2 - 1)^n$ \\
+Soit $k \in \llbracket 0, n - 1 \rrbracket$ supposons que $f^{(k)}$ s'annule $k$ fois sur $]-1, 1[$ en $-1 < c_1 < \dots < c_k < 1$ \\
+Comme $k \leq n - 1$, $f^{(k)}$ s'annule aussi en $-1$ et $1$ \\
+D'après le théorème de Rolle, $f^{(k+1)}$ s'annule $k + 1$ fois sur $]-1, 1[$ et aussi en $-1$ et $1$ si $k + 1 \leq n - 1$. \\
+De proche en proche : $f^{(n)}$ s'annule au moins $n$ fois sur $]-1, 1[$ \\
+Or $L_n$ est de degré $n$ : donc $L_n$ possède exactement $n$ racines simples sur $]-1, 1[$
+
+\partanswer{d)}
+Soit $\left.\begin{array}{l} P_n = (X + 1)^n \\ Q_n = (X - 1)^n \end{array}\right]$ $L_n = \frac{1}{2^n n!} (P_n \cdot Q_n)^{(n)}$ \\
+$\phantom{\text{Soit } \left.\begin{array}{l} P_n = (X + 1)^n \\ Q_n = (X - 1)^n \end{array}\right] L_n} = \frac{1}{2^n n!} \cdot \sum_{k=0}^n \binom{n}{k} P_n^{(k)} Q_n^{(n-k)}$ d'après la formule de Leibniz \\
+$\phantom{\text{Soit } \left.\begin{array}{l} P_n = (X + 1)^n \\ Q_n = (X - 1)^n \end{array}\right] L_n} = \frac{1}{2^n n!} \cdot \sum_{k=0}^n \binom{n}{k} \frac{(n!)^2}{(n - k)! k!} (X + 1)^{n-k} (X - 1)^k$ \\
+$\phantom{\text{Soit } \left.\begin{array}{l} P_n = (X + 1)^n \\ Q_n = (X - 1)^n \end{array}\right] L_n} = \frac{1}{2^n} \sum_{k=0}^n \binom{n}{k}^2 (X + 1)^{n-k} (X - 1)^k$
+
+\partanswer{e)}
+Soit $n \geq 2$ $(L_0, \dots, L_n)$ est une base de $\R_n[X]$ (car $\forall k \in \llbracket 0, n \rrbracket \deg(L_k) = k$) \\
+On peut écrire $X L_{n-1} = a_{0, n} L_0 + \dots + a_{n-1, n} L_{n-1} + a_{n, n} L_n$ \\
+Soit $k \in \llbracket 0, n - 3 \rrbracket$ ($= \emptyset$ si $n = 2$), $(L_0, \dots, L_n)$ est orthogonale : \\
+$(X L_{n-1} \mid L_k) = a_{k, n} \|L_k\|_2^2$. \\
+Or $(X L_{n-1} \mid L_k) = \int_{-1}^1 t L_{n-1}(t) \cdot L_k(t) \, dt = (L_{n-1} \mid \underbrace{X L_k}_{\text{de degré } k + 1 \leq n - 2}) = 0$ car $L_{n-1} \in (\R_{n-2}[X])^\perp$ \\
+D'où $a_{k, n} = 0$ \\
+De plus $(X L_{n-1} \mid L_{n-1}) = \int_{-1}^1 t L_{n-1}^2(t) = 0$ et $L_n$ est de même parité que $n$ donc $L_{n-1}^2$ est paire et $t \mapsto t L_{n-1}^2(t)$ est impaire \\
+donc $a_{n-1, n} = 0$ \\
+En outre : $\operatorname{dom}(L_n) = \frac{(2n)!}{2^n (n!)^2}$, le coef en $X^n$ de $X L_{n-1}$ vaut $\frac{(2n - 2)!}{2^{n-1} ((n - 1)!)^2} = a_{n, n} \cdot \frac{(2n)!}{2^n (n!)^2}$ \\
+ainsi $a_{n, n} = \frac{2 n^2}{(2n)(2n - 1)} = \frac{n}{2n - 1}$ \\
+Enfin $(X L_{n-1} \mid L_{n-2}) = a_{n-2, n} \|L_{n-2}\|_2^2 = a_{n-2, n} \cdot \frac{2}{2n - 3}$ \\
+et $(X L_{n-1} \mid L_{n-2}) = (L_{n-1} \mid X L_{n-2})$ \\
+$= \frac{1}{2^{n-1} (n - 1)!} \int_{-1}^1 \underbrace{(X L_{n-2})^{(n-1)}}_{(n - 1)! \cdot \operatorname{dom}(X L_{n-2}) = (n - 1)! \cdot \frac{(2n - 4)!}{2^{n-2} ((n - 2)!)^2}} (1 - t^2)^{n-1} \, dt$ \\
+$= \frac{1}{2^{2n-3}} \frac{(2n - 4)!}{((n - 2)!)^2} \underbrace{\int_{-1}^1 (1 - t^2)^{n-1} \, dt}_{2 I_{2n-1} = 2 \times \frac{2^{2n-2} ((n - 1)!)^2}{(2n - 2)!}}$ \\
+$= \frac{4 (n - 1)^2}{(2n - 1)(2n - 2)(2n - 3)} = \frac{2 (n - 1)}{(2n - 1)(2n - 3)}$ \\
+Ainsi $a_{n-2, n} = \frac{n - 1}{2n - 1}$ et $X L_{n-1} = a_{n-2, n} L_{n-2} + a_{n, n} L_n$ \\
+Finalement $L_n = \frac{2n - 1}{n} X L_{n-1} - \frac{n - 1}{n} L_{n-2}$
+\end{solution}
+
+\exercise{10}{}
+
+\begin{statementbox}
+10| Soit $f \in \mathcal{C}^0([a, b], \R)$ $\mathcal{C}^n$ sur $]a, b[$ ($n \geq 1$) \\
+Soit $(x_0, \dots, x_n) \in [a, b]^{n+1}$ ; on pose $V_f(x_0, \dots, x_n) = \begin{vmatrix} 1 & \dots & 1 \\ x_0 & \dots & x_n \\ \vdots & & \vdots \\ x_0^{n-1} & \dots & x_n^{n-1} \\ f(x_0) & \dots & f(x_n) \end{vmatrix}$
+\begin{enumerate}[label=\alph*)]
+  \item Justifier qu'il existe $\Delta_f(x_0, \dots, x_n) \in \R / V_f(x_0, \dots, x_n) = \prod_{0 \leq i < j \leq n} (x_j - x_i) \times \Delta_f(x_0, \dots, x_n)$
+  \item Mq $\exists \xi \in ]a, b[ / \Delta_f(x_0, \dots, x_n) = \frac{f^{(n)}(\xi)}{n!}$ \\
+  $\big[\text{On distinguera selon que } (x_0, \dots, x_n) \text{ sont } 2 \text{ à } 2 \text{ distincts ou non ; dans ce dernier cas on formera } \varphi : [a, b] \to \R, t \mapsto V_f(x_0, \dots, x_{n-1}, t) - \prod_{0 \leq i < j \leq n - 1} (x_j - x_i) \cdot \prod_{i=0}^{n-1} (t - x_i) \Delta_f(x_0, \dots, x_n)\big]$
+\end{enumerate}
+\end{statementbox}
+
+\begin{solution}
+\partanswer{a)}
+Si $\exists i \neq j \in \llbracket 0, n \rrbracket^2 / x_i = x_j$ alors $V_f(x_0, \dots, x_n) = 0$ car $2$ fois la même colonne. Donc tout réel convient. \\
+Si $(x_0, \dots, x_n)$ sont deux à deux distincts, alors $\prod_{0 \leq i < j \leq n} (x_j - x_i) \neq 0$. \\
+On pose $\Delta_f(x_0, \dots, x_n) = \frac{V_f(x_0, \dots, x_n)}{\prod_{0 \leq i < j \leq n} (x_j - x_i)}$.
+
+\partanswer{b)}
+Si $\exists i \neq j \in \llbracket 0, n \rrbracket^2 / x_i = x_j$, tout $\xi \in ]a, b[$ convient. \\
+Si $(x_0, \dots, x_n)$ deux à deux distincts. \\
+Soit $\left.\begin{array}{l} \varphi : [a, b] \to \R \\ t \mapsto V_f(x_0, \dots, x_{n-1}, t) - \prod_{0 \leq i < j \leq n - 1} (x_j - x_i) \cdot \prod_{i=0}^{n-1} (t - x_i) \Delta_f(x_0, \dots, x_n) \end{array}\right.$ \\
+$\varphi$ s'annule en $x_0, \dots, x_{n-1}$ et aussi en $x_n$ par déf de $\Delta_f(x_0, \dots, x_n)$ \\
+En développant $V_f(x_0, \dots, x_{n-1}, t)$ par rapport à la dernière colonne, on obtient \\
+$f(t) \cdot \prod_{0 \leq i < j \leq n - 1} (x_j - x_i) + P(t)$ avec $P \in \R_{n-1}[X]$ \\
+et $t \mapsto \prod_{i=0}^{n-1} (t - x_i)$ est un polynôme unitaire de degré $n$ \\
+$\varphi$ est donc continue sur $[a, b]$ et $\mathcal{C}^n$ sur $]a, b[$ \\
+D'après le thm de Rolle itéré $n$ fois $\exists \xi \in ]a, b[ / \varphi^{(n)}(\xi) = 0$ \\
+$f^{(n)}(\xi) \cdot \prod_{0 \leq i < j \leq n - 1} (x_j - x_i) - n! \times \prod_{0 \leq i < j \leq n - 1} (x_j - x_i) \cdot \Delta_f(x_0, \dots, x_n) = 0$ \\
+D'où le résultat.
+\end{solution}
+
+\exercise{22}{}
+
+\begin{statementbox}
+22| Déterminer toutes les fonctions $f : \R \to E$ ($\R$-e.v.n. de dim finie) / $\exists g : \R \to E$ continue $\forall (x, y) \in \R^2 \quad f(x + y) - f(x - y) = y g(x)$
+\end{statementbox}
+
+\begin{solution}
+Soit $(x_0, h) \in \R \times \R^*$, on pose $x = x_0 + \frac{h}{2}$, $y = \frac{h}{2}$ \\
+$f(x_0 + h) - f(x_0) = \frac{h}{2} g\left(x_0 + \frac{h}{2}\right)$ \\
+D'où $\frac{f(x_0 + h) - f(x_0)}{h} = \frac{1}{2} g\left(x_0 + \frac{h}{2}\right) \xrightarrow[h \to 0]{} \frac{1}{2} g(x_0)$ par continuité de $g$ \\
+Donc $f$ est dérivable et $\forall x_0 \in \R$ $f'(x_0) = \frac{1}{2} g(x_0)$ et $f$ est $\mathcal{C}^1$ \\
+Il vient $\forall x \in \R$ $\underbrace{\frac{f(x + 1) - f(x - 1)}{1}}_{\mathcal{C}^1} = g(x) = 2 f'(x)$, $f'$ est $\mathcal{C}^1$ et $f$ est $\mathcal{C}^2$ \\
+Fixons $x \in \R$ : $\forall y \in \R \quad f(x + y) - f(x - y) = 2y f'(x)$ \\
+On dérive par rapport à $y$ : $f'(x + y) + f'(x - y) = 2 f'(x)$ \\
+$\phantom{\text{On dérive par rapport à } y : } f''(x + y) - f''(x - y) = 0$ \\
+Soit $(a, b) \in \R^2$, pour $\left.\begin{array}{l} x = \frac{a + b}{2} \\ y = \frac{a - b}{2} \end{array}\right] \quad f''(a) = f''(b)$ \\
+$f''$ est constante donc il existe $(\alpha, \beta, \gamma) \in \R^3 / \forall x \in \R \quad f(x) = \alpha x^2 + \beta x + \gamma$ \\
+Réciproquement, $f$ étant ainsi définie, on a : \\
+$\forall (x, y) \in \R^2 \quad f(x + y) - f(x - y) = 2\beta y + \alpha \big[\underbrace{(x + y)^2 - (x - y)^2}_{4xy}\big] = y \underbrace{(2\beta + 4\alpha x)}_{g(x) \text{ continue}}$
+\end{solution}
+
+\exercise{5}{}
+
+\begin{statementbox}
+5| Soit $a \in \R \setminus \{-1, 1\}$, soit $f : [-\alpha, \alpha] \to E$ ($\R$-evn de dim finie) avec $\alpha > 0$, on suppose $\exists L := \lim_{h \to 0} \frac{f(h) - f(ah)}{h - ah}$. Mq $f$ dérivable en $0$ et exprimer $f'(0)$ en f\textsuperscript{o} de $L$
+\end{statementbox}
+
+\begin{solution}
+On suppose que $f$ est dérivable en $0$. si $a \neq 0$ \\
+$\frac{f(h) - f(ah)}{(1 - a)h} = \frac{1}{1 - a} \left[\frac{f(h) - f(0)}{h} + a \frac{f(0) - f(ah)}{ah}\right] \xrightarrow[h \to 0]{} f'(0)$ \\
+si $a = 0$ $\quad \frac{f(h) - f(0)}{h} \xrightarrow[h \to 0]{} L = f'(0)$ \\
+\underline{supposons $|a| < 1$} Soit $\varepsilon > 0, \exists \eta > 0 / \forall h \in [-\eta, \eta]$ \\
+$\left\|\frac{f(h) - f(ah)}{(1 - a)h} - L\right\| \leq \varepsilon \quad \text{i.e.} \quad \|f(h) - f(ah) - (1 - a) L h\| \leq \varepsilon |h| (1 - a)$ \\
+Soit $h \in [-\eta, \eta] \quad \forall n \in \N, \quad a^n h \in [-\eta, \eta]$ \\
+et $\|f(a^n h) - f(a^{n+1} h) - (1 - a) L a^n h\| \leq \varepsilon (1 - a) a^n |h|$ \\
+Or par continuité de $f$ en $0$ : $\lim_{n \to +\infty} f(a^n h) = f(0)$ (pour $h$ fixé) \\
+et $f(h) - f(0) = \sum_{n=0}^{+\infty} f(a^n h) - f(a^{n+1} h)$ \\
+Alors $\|f(h) - f(0) - L h\| = \left\|\sum_{n=0}^{+\infty} f(a^n h) - f(a^{n+1} h) - L h \underbrace{\sum_{n=0}^{+\infty} a^n (1 - a)}_{1}\right\|$ \\
+$\phantom{\text{Alors } \|f(h) - f(0) - L h\|} = \left\|\sum_{n=0}^{+\infty} \big[f(a^n h) - f(a^{n+1} h) - (1 - a) L a^n h\big]\right\|$ \\
+$\phantom{\text{Alors } \|f(h) - f(0) - L h\|} \leq \sum_{n=0}^{+\infty} \|f(a^n h) - f(a^{n+1} h) - (1 - a) L a^n h\| \quad \text{si abs cv}$ \\
+$\phantom{\text{Alors } \|f(h) - f(0) - L h\|} \leq \sum_{n=0}^{+\infty} \varepsilon (1 - a) |a|^n |h| \leq \varepsilon \frac{1 - a}{1 - |a|} |h|$ \\
+ainsi, $\forall h \neq 0$, si $h \in [-\eta, \eta]$, $\left\|\frac{f(h) - f(0)}{h} - L\right\| \leq \varepsilon \frac{1 - a}{1 - |a|}$ \\
+ce qui mq $f$ est dérivable en $0$ et $f'(0) = L$ \\
+\underline{si $|a| > 1$} : En posant $h' = a h \xrightarrow[h \to 0]{} 0$, par composition, \\
+$\lim_{h' \to 0} \underbrace{\frac{f\left(\frac{h'}{a}\right) - f(h')}{(1 - a) \frac{h'}{a}}}_{\frac{f(h') - f\left(\frac{h'}{a}\right)}{\left(1 - \frac{1}{a}\right) h'}} = L \quad \text{et } \left|\frac{1}{a}\right| < 1$ \\
+d'après ce qui précède, on a aussi $f$ dérivable en $0$ et $f'(0) = L$
+
+\begin{remarkbox}
+\underline{Rq} : Si $a = -1$ le résultat est faux, cf $|\cdot|$. \\
+La continuité en $0$ est essentielle, cf $\mathbf{1}_{\{0\}}$ et $a = \frac{1}{2}$.
+\end{remarkbox}
+\end{solution}
+
+\exercise{7}{}
+
+\begin{statementbox}
+7|
+\begin{enumerate}[label=\alph*)]
+  \item Soit $a < b$, $n \in \N^*$, $f \in \mathcal{C}^n : [a, b] \to \R$, on suppose que $f$ s'annule en $n$ points distincts $a_1 < \dots < a_n \in [a, b]^n$ \\
+  Mq $\forall x \in [a, b], \exists c \in ]a, b[ / f(x) = \frac{\prod_{i=1}^n (x - a_i)}{n!} f^{(n)}(c)$ \\
+  $\big[\text{On pourra former } A \in \R / f(x) = A \prod_{i=1}^n (x - a_i) \text{ et } \varphi : [a, b] \to \R, t \mapsto f(t) - A \prod_{i=1}^n (t - a_i)\big]$
+  \item Soit $f : [a, b] \to \R$ $\mathcal{C}^2$, mq $\forall x \in [a, b], \exists c \in ]a, b[ / f(x) = f(a) + \frac{f(b) - f(a)}{b - a} (x - a) + \frac{(x - a)(x - b)}{2} f''(c)$
+  \item Généraliser à $f$ $\mathcal{C}^n$
+\end{enumerate}
+\end{statementbox}
+
+\begin{solution}
+\partanswer{a)}
+Si $x \in \{a_1, \dots, a_n\}$, tout $c \in ]a, b[$ convient \\
+Supposons que $x \notin \{a_1, \dots, a_n\}$, on peut poser $A = \frac{f(x)}{(x - a_1) \cdots (x - a_n)}$ \\
+et soit $\left.\begin{array}{l} \varphi : [a, b] \to \R \\ t \mapsto f(t) - A \prod_{i=1}^n (t - a_i) \end{array}\right] \mathcal{C}^n \text{ sur } [a, b]$ \\
+$\varphi$ s'annule en $a_1, \dots, a_n$ et en $x$, donc en $n + 1$ points distincts, d'après le théorème de Rolle itéré, $\varphi^{(n)}$ s'annule au moins une fois sur $[a, b]$ : $\exists c \in ]a, b[ / \varphi^{(n)}(c) = 0$ \\
+or $\varphi^{(n)}(c) = f^{(n)}(c) - n! A$. D'où $A = \frac{f^{(n)}(c)}{n!}$ et $f(x) = \frac{f^{(n)}(c)}{n!} \prod_{i=1}^n (x - a_i)$
+
+\partanswer{b)}
+Soit $\left.\begin{array}{l} g : [a, b] \to \R \\ x \mapsto f(x) - \frac{f(b) - f(a)}{b - a} (x - a) - f(a) \end{array}\right] \mathcal{C}^2 \text{ sur } [a, b], \; g(b) = g(a) = 0$ \\
+Donc d'après a), $\forall x \in [a, b], \exists c \in ]a, b[ / g(x) = \frac{(x - a)(x - b)}{2} g''(c)$ \\
+Or $g''(c) = f''(c)$, ainsi $f(x) = \frac{f(b) - f(a)}{b - a} (x - a) + f(a) + \frac{(x - a)(x - b)}{2} f''(c)$
+
+\partanswer{c)}
+Soient $a_1 < \dots < a_n$, $\forall i \in \llbracket 1, n \rrbracket$, $a_i \in [a, b]$, soit $f : [a, b] \to \R$ $\mathcal{C}^n$ \\
+Soit $P_n \in \R_{n-1}[X] / \forall i \in \llbracket 1, n \rrbracket$, $P_n(a_i) = f(a_i)$ \\
+$\Big(P_n = \sum_{i=1}^n f(a_i) \prod_{\substack{j=1 \\ j \neq i}}^n \frac{X - a_j}{a_i - a_j}\Big)$ \\
+Soit $\left.\begin{array}{l} g : [a, b] \to \R \\ x \mapsto f(x) - P_n(x) \end{array}\right] \mathcal{C}^n \text{ sur } [a, b] \text{ et } \forall i \in \llbracket 1, n \rrbracket \; g(a_i) = 0$ \\
+D'après a), $\forall x \in [a, b], \exists c \in ]a, b[ / g(x) = \frac{\prod_{i=1}^n (x - a_i)}{n!} \underbrace{g^{(n)}(c)}_{f^{(n)}(c) \text{ car } d^\circ P_n \leq n - 1}$ \\
+i.e. $f(x) = P_n(x) + \frac{\prod_{i=1}^n (x - a_i)}{n!} f^{(n)}(c)$
+
+\begin{remarkbox}
+\underline{Rq} : Soit $M_n = \|f^{(n)}\|_\infty$ (définie car $f^{(n)}$ continue sur $[a, b]$) \\
+On a $\forall x \in [a, b], |f(x) - P_n(x)| \leq \left|\prod_{i=1}^n (x - a_i)\right| \frac{M_n}{n!}$
+\end{remarkbox}
+\end{solution}
+
+\exercise{11}{}
+
+\begin{statementbox}
+11| Soit $f$ $\mathcal{C}^2 : \R \to E$ ($\R$-evn de dim finie) / $f$ et $f''$ sont bornées sur $\R$. Mq $f'$ l'est et que si on pose $\forall i \in \llbracket 0, 2 \rrbracket, M_i = \|f^{(i)}\|_\infty$
+\[ M_1 \leq \sqrt{2 M_0 M_2} \]
+$\big[\text{Pour } (x_0, h) \in \R \times \R_+^*, \text{ on écrira l'ITL à l'ordre } 2 \text{ pour } f \text{ sur } [x_0, x_0 + h] \text{ et } [x_0, x_0 - h]\big]$
+\end{statementbox}
+
+\begin{solution}
+ITL $\|f(b) - f(a) - (b - a) f'(a)\| \leq \frac{(b - a)^2}{2} M_2$ \\
+Soit $x_0 \in \R$, $h > 0$. D'après l'ITL \\
+$\|f(x_0 + h) - f(x_0) - h f'(x_0)\| \leq \frac{h^2}{2} M_2$ \\
+$\|f(x_0 - h) - f(x_0) + h f'(x_0)\| \leq \frac{h^2}{2} M_2$ \\
+D'où $\|f(x_0 - h) - f(x_0 + h) + 2h f'(x_0)\| = \|f(x_0 - h) - f(x_0) + h f'(x_0) - (f(x_0 + h) - f(x_0) - h f'(x_0))\|$ \\
+Soit $\|f(x_0 - h) - f(x_0 + h) + 2h f'(x_0)\| \leq h^2 M_2$ \\
+et $2 \underbrace{h}_{> 0} \|f'(x_0)\| \leq h^2 M_2 + \|f(x_0 - h)\| + \|f(x_0 + h)\|$ \\
+$\phantom{2 \underbrace{h}_{> 0} \|f'(x_0)\|} \leq h^2 M_2 + 2 M_0$ \\
+$\|f'(x_0)\| \leq \underbrace{\frac{h M_2}{2} + \frac{M_0}{h}}_{\varphi(h)}$ \\
+$\left.\begin{array}{l} \varphi : \R_+^* \to \R \\ h \mapsto \frac{h M_2}{2} + \frac{M_0}{h} \end{array}\right\} \mathcal{C}^1$ \\
+$\star$ Si $M_2 = 0$, $f'' = 0$ donc $f' = \text{cste}$, $f$ bornée nécessairement, $f' = 0$ : $M_1 = 0$ ! \\
+$\forall h > 0, \quad \varphi'(h) = \frac{M_2}{2} - \frac{M_0}{h^2} = 0 \text{ ssi } h = \sqrt{\frac{2 M_0}{M_2}}$
+\[
+\begin{array}{c|ccccc}
+h & 0 & & \sqrt{\frac{2 M_0}{M_2}} & & +\infty \\ \hline
+\varphi'(h) & & - & 0 & + & \\ \hline
+\varphi(h) & +\infty & \searrow & & \nearrow & +\infty
+\end{array}
+\]
+$\varphi\left(\sqrt{\frac{2 M_0}{M_2}}\right) = \sqrt{\frac{M_0 M_2}{2}} + \sqrt{\frac{M_0 M_2}{2}} = \sqrt{2 M_0 M_2}$ \\
+$f'$ est bornée sur $\R$ et $M_1 \leq \sqrt{2 M_0 M_2}$
+\end{solution}
+
+\exercise{13}{}
+
+\begin{statementbox}
+13| Trouver toutes les fonctions continues $f : \R \to \R / f(x) + \int_0^x (x - t) f(t) \, dt = 1$
+\end{statementbox}
+
+\begin{solution}
+Si $f$ vérifie l'hypothèse, $f(x) + x \int_0^x f(t) \, dt - \int_0^x t f(t) \, dt = 1$ \\
+Par récurrence, soit $n \in \N$, si $f$ est $\mathcal{C}^n$, \\
+$x \mapsto \int_0^x f(t) \, dt$ est $\mathcal{C}^{n+1}$ ainsi que $x \mapsto \int_0^x t f(t) \, dt$ \\
+Donc $f$ est $\mathcal{C}^\infty$, de plus $f(0) = 1$ \\
+En dérivant, $f'(x) + \int_0^x f(t) \, dt + x f(x) - x f(x) = 0$ \\
+$\phantom{\text{En dérivant, }} f'(0) = 0$ \\
+Et en dérivant, $f''(x) + f(x) = 0$ \\
+Donc $f(x) = A \cos(x) + B \sin(x) \quad (A, B) \in \R^2$ \\
+$\forall x \in \R$, \\
+$\begin{cases} f'(0) = 0 \\ f(0) = 1 \end{cases} \text{ soit } \begin{cases} A = 1 \\ B = 0 \end{cases} \quad \text{D'où } f = \cos$ \\
+Réciproquement, $\forall x \in \R$, $\cos(x) + \int_0^x (x - t) \cos(t) \, dt$ \\
+$= \cos(x) + \big[(x - t) \sin(t)\big]_{t=0}^{t=x} + \underbrace{\int_0^x \sin(t) \, dt}_{[-\cos t]_0^x}$ \\
+$= 1$
+
+\begin{remarkbox}
+\underline{Rq} : Soit $n \in \N^*$. Quelles sont les $f^{\text{ons}}$ continues $f : \R \to \R / \forall x \in \R$, $f(x) + \int_0^x \frac{(x - t)^n}{n!} f(t) \, dt = 1$ \\
+Soit $F$ l'unique primitive\textsuperscript{$n+1$} de $f / F(0) = \dots = F^{(n)}(0) = 0$ \\
+i.e. $\forall x \in \R, \; F(x) = \int_0^x \int_0^{t_1} \dots \int_0^{t_n} f(t) \, dt \, dt_n \dots dt_1 \;\Big|\; F^{(n+1)} = f$ \\
+La formule de TRI fournit $\forall x \in \R$,
+\[ F(x) - \sum_{k=0}^n \frac{F^{(k)}(0)}{k!} x^k = \int_0^x \frac{(x - t)^n}{n!} \underbrace{F^{(n+1)}(t)}_{f(t)} \, dt \]
+Il vient $\begin{cases} F^{(n+1)} + F = 1 \\ F(0) = \dots = F^{(n)}(0) = 0 \end{cases}$ \\
+Pour $n = 1$, $F'' + F = 1, \; F(0) = F'(0) = 0 \quad F(x) = A \cos(x) + B \sin(x) + 1$ \\
+$\begin{cases} A = -1 \\ B = 0 \end{cases} \quad F(x) = 1 - \cos(x) \text{ et } f = F'' = \cos$
+\end{remarkbox}
+\end{solution}
+
+\exercise{27}{}
+
+\begin{statementbox}
+27| Soit $f : \R_+ \to \R$ $\mathcal{C}^1$ convexe ($f'$ croissante) \\
+Soit $n \in \N^*$, $n \geq 2$, on définit $S_n = \frac{1}{2} f(1) + f(2) + \dots + f(n - 1) + \frac{1}{2} f(n) - \int_1^n f(t) \, dt$ \\
+Mq $0 \leq S_n \leq \frac{1}{8} (f'(n) - f'(1))$ \\
+$\big[\text{On observera que } S_n = \frac{1}{2} \sum_{k=1}^{n-1} (f(k) + f(k + 1)) - \int_1^n f(t) \, dt, \text{ on formera } F : \R_+ \to \R, x \mapsto \int_0^x f(t) \, dt \text{ et on écrira la formule de TRI : } F(a) = F(b) + (a - b) F'(b) + \int_b^a (a - t) \underbrace{F''(t)}_{f'(t)} \, dt \text{ pour } \begin{cases} a = k, \; b = k + \frac{1}{2} \\ a = k + 1, \; b = k + \frac{1}{2} \end{cases}\big]$
+\end{statementbox}
+
+\begin{solution}
+On a bien $S_n = \frac{1}{2} \sum_{k=1}^{n-1} \big(f(k) + f(k + 1)\big) - \int_1^n f(t) \, dt$ \\
+La formule de TRI pour $\left.\begin{array}{l} F : \R_+ \to \R \\ x \mapsto \int_0^x f(t) \, dt \end{array}\right]$ fournit : \\
+$\forall (a, b) \in \R_+^2, \quad (b - a) f(a) = \underbrace{F(b) - F(a)}_{\int_a^b f(t) \, dt} - \int_a^b (b - t) f'(t) \, dt$ \\
+Soit $k \in \llbracket 1, n - 1 \rrbracket$, Pour $a = k$, $b = k + \frac{1}{2}$ : \\
+$(i) \quad \frac{1}{2} f(k) = \int_k^{k + \frac{1}{2}} f(t) \, dt - \int_k^{k + \frac{1}{2}} \left(k + \frac{1}{2} - t\right) f'(t) \, dt$ \\
+Pour $a = k + 1$, $b = k + \frac{1}{2}$ : \\
+$(ii) \quad \frac{1}{2} f(k + 1) = \int_{k + \frac{1}{2}}^{k + 1} f(t) \, dt - \int_{k + \frac{1}{2}}^{k + 1} \left(k + \frac{1}{2} - t\right) f'(t) \, dt$ \\
+$(i) + (ii)$ fournit $\frac{1}{2} \big(f(k) + f(k + 1)\big) = \int_k^{k+1} f(t) \, dt - \int_k^{k+1} \left(k + \frac{1}{2} - t\right) f'(t) \, dt$ \\
+Comme $f'$ est croissante, \\
+Donc $f'(k) \int_k^{k + \frac{1}{2}} \left(k + \frac{1}{2} - t\right) \, dt \leq \int_k^{k + \frac{1}{2}} \left(k + \frac{1}{2} - t\right) f'(t) \, dt \leq f'\left(k + \frac{1}{2}\right) \underbrace{\int_k^{k + \frac{1}{2}} \left(k + \frac{1}{2} - t\right) \, dt}_{\substack{u = k + \frac{1}{2} - t \\ \int_0^{\frac{1}{2}} u \, du = \frac{1}{8}}}$ \\
+De même, \\
+$-\frac{1}{8} f'(k + 1) \leq \int_{k + \frac{1}{2}}^{k + 1} \left(k + \frac{1}{2} - t\right) f'(t) \, dt \leq -\frac{f'\left(k + \frac{1}{2}\right)}{8}$ \\
+$\Big[\text{car } \int_{k + \frac{1}{2}}^{k + 1} \left(k + \frac{1}{2} - t\right) \, dt = -\int_0^{\frac{1}{2}} u \, du = -\frac{1}{8}\Big]$ \\
+On a alors $\frac{1}{8} \big(f'(k) - f'(k + 1)\big) \leq \int_k^{k+1} \left(k + \frac{1}{2} - t\right) f'(t) \, dt \leq 0$ \\
+En sommant, $0 \leq S_n = \sum_{k=1}^{n-1} \frac{f(k) + f(k + 1)}{2} - \underbrace{\int_1^n f(t) \, dt}_{\sum_{k=1}^{n-1} \int_k^{k+1} f(t) \, dt} \leq \frac{1}{8} \big(f'(n) - f'(1)\big)$ \\
+\underline{ex} $f = -\ln$ \\
+$0 \leq S_n = \underbrace{-\ln 2 - \dots - \ln(n)}_{-\ln(n!)} + \underbrace{\frac{1}{2} \ln(n)}_{\ln \sqrt{n}} + \underbrace{\int_1^n f(t) \, dt}_{\substack{n \ln(n) - n + 1 \\ \ln(n^n)}} \leq \frac{1}{8} \left(1 - \frac{1}{n}\right)$ \\
+soit $\ln\left(\frac{n^n}{n!} \sqrt{n}\right) - n + 1 \leq \frac{1}{8} \left(1 - \frac{1}{n}\right)$
+\end{solution}
+
+\exercise{}{}
+
+\begin{statementbox}
+$f \in \mathcal{C}^2(\R_+, \R) / f''$ est bornée (ou $f'$ est uniformément continue) et $f$ admet une limite finie en $+\infty$. Mq $\lim_{x \to +\infty} f'(x) = 0$. \\
+Est-ce encore vrai si $f \in \mathcal{C}^2(\R_+, \C)$ ? Et si on n'a plus $f'$ uniformément continue ?
+\end{statementbox}
+
+\begin{solution}
+$[\text{Si } f'' \text{ est bornée, } f' \text{ est lipschitzienne, donc u-continue.}]$ \\
+Soit $M_2 = \|f''\|_\infty$, et $\varepsilon > 0$. Soit $h = \frac{\varepsilon}{\frac{M_2}{2} + 1} > 0$. \\
+D'après l'ITL, pour $x \in \R_+$ : \\
+$|f(x + h) - f(x) - h f'(x)| \leq \frac{M_2}{2} h^2$, et $|f'(x)| \leq \frac{M_2}{2} h + \frac{|f(x + h) - f(x)|}{h}$ \\
+Soit $\ell = \lim_{x \to +\infty} f(x)$. $\exists A \geq 0 / \forall x \geq A \quad |f(x) - \ell| \leq \frac{h^2}{2}$. \\
+Alors $\forall x \geq A$, on a $x + h \geq A$, et : \\
+$|f(x + h) - f(x)| \leq |f(x + h) - \ell| + |f(x) - \ell| \leq h^2$. \\
+Donc $|f'(x)| \leq \left(\frac{M_2}{2} + 1\right) h = \varepsilon$. On a bien : $\lim_{x \to +\infty} f'(x) = 0$.
+
+\begin{itemize}
+  \item Si on a seulement $f'$ u-continue, si $f'$ ne tend pas vers $0$ en $+\infty$ : \\
+  $\exists \varepsilon_0 > 0 / \forall A \in \R_+ \; \exists x \geq A \quad |f'(x)| > \varepsilon_0$. \\
+  On peut construire $\forall n \in \N \quad x_n \geq n / |f'(x_n)| > \varepsilon_0$. \\
+  $f'$ étant u-continue $\exists \alpha_0 > 0$ tq $\forall (x, y) \in \R_+^2$, si $|x - y| \leq \alpha_0$, \\
+  alors $|f'(x) - f'(y)| \leq \frac{\varepsilon_0}{2}$. \\
+  Alors $\forall n \in \N \quad \forall x \in [x_n - \alpha_0, x_n + \alpha_0] \quad |x - x_n| \leq \alpha_0 \text{ et } |f'(x) - f'(x_n)| \leq \frac{\varepsilon_0}{2}$. \\
+  D'où : $|f'(x)| = |f'(x_n) - (f'(x_n) - f'(x))| \geq |f'(x_n)| - |f'(x_n) - f'(x)| > \frac{\varepsilon_0}{2}$. \\
+  Comme $f'$ est continue à valeurs réelles : \\
+  $f'$ garde un signe constant sur $[x_n - \alpha_0, x_n + \alpha_0]$. Alors : \\
+  $|f(x_n + \alpha_0) - f(x_n - \alpha_0)| = \left|\int_{x_n - \alpha_0}^{x_n + \alpha_0} f'(x) \, dx\right| = \int_{x_n - \alpha_0}^{x_n + \alpha_0} |f'(x)| \, dx \geq \varepsilon_0 \alpha_0 \quad \text{(i)}$ \\
+  Si $\ell = \lim_{x \to +\infty} f(x)$ : $\lim_{n \to +\infty} f(x_n + \alpha_0) = \lim_{n \to +\infty} f(x_n - \alpha_0) = \ell$. \\
+  Donc $\lim_{n \to +\infty} f(x_n + \alpha_0) - f(x_n - \alpha_0) = 0$, ce qui contredit (i) \\
+  Nécessairement : $\lim_{x \to +\infty} f'(x) = 0$.
+  \item Si $f : \R_+ \to \C$, on applique ce qui précède à $\operatorname{Re}(f)$ et $\operatorname{Im}(f)$, et on a encore $\lim_{x \to +\infty} f'(x) = 0$.
+  \item $\left.\begin{array}{l} f : \R_+ \to \R \\ x \mapsto \frac{\sin(x^2)}{x} \\ 0 \mapsto 0 \end{array}\right\}$ est $\mathcal{C}^2$ et $f(x) \xrightarrow[x \to +\infty]{} 0$ car $|f(x)| \leq \frac{1}{x}$. \\
+  $\forall x > 0 : f'(x) = 2 \cos(x^2) - \frac{\sin(x^2)}{x^2}$ : pas de limite en $+\infty$.
+\end{itemize}
+
+\begin{remarkbox}
+\underline{Rem} : Si $\lim_{x \to +\infty} f(x)$ et $\lim_{x \to +\infty} f'(x)$ existent, alors $\lim_{x \to +\infty} f'(x) = 0$. \\
+En effet, si $\lim_{x \to +\infty} f'(x) = \ell > 0$ : $\exists A \geq 0 \; \forall x \geq A \quad f'(x) \geq \frac{\ell}{2}$, \\
+et $\forall x \geq A : f(x) = f(A) + \int_A^x f'(t) \, dt \geq f(A) + (x - A) \frac{\ell}{2} \xrightarrow[x \to +\infty]{} +\infty$. \\
+De même si $\ell < 0$.
+\end{remarkbox}
+\end{solution}
+
+\exercise{}{Mines}
+
+\begin{statementbox}
+(Mines) Soit $f : (\R, +) \to (\C^*, \times)$ un morphisme de groupes continu. \\
+$\big[\text{i.e. } \forall (x, y) \in \R^2 \quad f(x + y) = f(x) \times f(y)\big]$
+\begin{enumerate}[label=\alph*)]
+  \item Mq $\exists x_0 \in \R / \int_0^{x_0} f(t) \, dt \neq 0$.
+  \item Justifier que $\forall x \in \R \quad f(x) = \frac{1}{\int_0^{x_0} f(t) \, dt} \times \int_x^{x + x_0} f(u) \, du$. En déduire que $f$ est $\mathcal{C}^1$.
+  \item Mq $\forall x \in \R : f'(x) = f'(0) f(x)$. Conclure.
+\end{enumerate}
+\end{statementbox}
+
+\begin{solution}
+\partanswer{a)}
+Supposons que : $\forall x \in \R \quad \underbrace{\int_0^x f(t) \, dt}_{F(x)} = 0$ \\
+Comme $f$ est continue, $F$ est $\mathcal{C}^1$, et $f = F'$. On a $F = 0$, donc $f = 0$, \\
+ce qui ne se peut. Ainsi $\exists x_0 \in \R / \int_0^{x_0} f(t) \, dt \neq 0$.
+
+\partanswer{b)}
+Soit $x \in \R$. $\forall t \in [0, x_0] \quad f(x + t) = f(x) \times f(t)$, d'où : \\
+$\int_0^{x_0} f(x + t) \, dt = f(x) \times \int_0^{x_0} f(t) \, dt$. En posant $u = x + t$, $du = dt$, il vient : \\
+$f(x) = \frac{1}{\int_0^{x_0} f(t) \, dt} \times \underbrace{\int_x^{x + x_0} f(u) \, du}_{F(x + x_0) - F(x)}$ \\
+Comme $F$ est $\mathcal{C}^1$, $f$ l'est aussi.
+
+\partanswer{c)}
+Soit $x \in \R$. $\forall y \in \R \quad f(x + y) = f(x) \times f(y)$. On dérive par rapport à $y$ : $f'(x + y) = f(x) \times f'(y)$. En particulier, en $y = 0$ : \\
+$f'(x) = f(x) \times f'(0)$. Donc $\exists A \in \C / \forall x \in \R \quad f(x) = A e^{f'(0) x}$, \\
+et $f(0) = 1$, donc $A = 1$. \\
+Ainsi $\forall x \in \R \quad f(x) = e^{f'(0) x}$, où $f'(0) \in \C$. \\
+Réciproquement, $f$ ainsi définie est bien un morphisme continu de $(\R, +)$ dans $(\C^*, \times)$.
+\end{solution}
